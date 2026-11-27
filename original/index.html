@@ -1,0 +1,2963 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=381d7472-dd90-4eae-813e-450096c8dcbe
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="QANUN — интерактивный учебный справочник по Конституции Республики Казахстан для студентов юридических специальностей.">
+  <title>QANUN — Конституционное право РК</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       БАЗОВЫЕ ПЕРЕМЕННЫЕ И СБРОС СТИЛЕЙ
+       ========================================================================== */
+    :root {
+      --navy: #563C50;
+      --navy2: #704F65;
+      --blue: #A66F8A;
+      --ink: #493B47;
+      --muted: #786B78;
+      --line: #F0E4EA;
+      --paper: #FFFCFD;
+      --mist: #FBF6F8;
+      --gold: #C18AA3;
+      --gold-soft: #D7AFC1;
+      --green: #557969;
+      --red: #AD667A;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .section-wrap {
+      width: min(1160px, calc(100% - 64px));
+      margin-inline: auto;
+    }
+
+    /* ==========================================================================
+       ШАПКА И НАВИГАЦИЯ
+       ========================================================================== */
+    .topbar {
+      height: 78px;
+      padding: 0 max(32px, calc((100vw - 1160px) / 2));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 800 20px Manrope, sans-serif;
+      letter-spacing: .07em;
+      color: var(--navy);
+    }
+
+    .brand-mark {
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 8px;
+      font: 700 18px Georgia, serif;
+    }
+
+    .brand-dot {
+      color: var(--gold);
+    }
+
+    .nav {
+      display: flex;
+      gap: 34px;
+      color: #786A78;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav a:hover,
+    .text-link:hover {
+      color: var(--blue);
+    }
+
+    .header-cta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      border: 1px solid #EADCE4;
+      padding: 11px 16px;
+      border-radius: 8px;
+      transition: .2s;
+    }
+
+    .header-cta:hover {
+      border-color: var(--navy);
+      background: #FBF6F9;
+    }
+
+    .header-cta span {
+      color: var(--gold);
+      margin-left: 8px;
+    }
+
+    .header-tools { display:flex; align-items:center; gap:10px; }
+    .lang-toggle { border:1px solid #EADCE4; background:#fff; color:var(--navy); border-radius:8px; padding:10px 12px; font-size:11px; font-weight:800; cursor:pointer; letter-spacing:.04em; }
+    .lang-toggle:hover { border-color:var(--navy); background:#FBF6F9; }
+    .case-intro { margin-top:16px; padding:18px 20px; border:1px solid #EFE2E9; border-radius:12px; background:#FCF8FA; }
+    .case-intro h3 { margin:0 0 6px; color:var(--navy); font-size:17px; }
+    .case-intro p { margin:0; color:#786A78; font-size:13px; }
+    .case-label { display:inline-block; margin-bottom:10px; color:var(--blue); font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .case-disclaimer { font-size:11px; color:#8B7D89; margin-top:10px; }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: none;
+      font-size: 24px;
+      color: var(--navy);
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    /* ==========================================================================
+       ГЛАВНЫЙ ЭКРАН (HERO)
+       ========================================================================== */
+    .hero {
+      min-height: 550px;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 30px;
+      padding-block: 64px 54px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: .16em;
+      font-weight: 700;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-line {
+      width: 27px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1, h2, h3 {
+      font-family: Manrope, sans-serif;
+      letter-spacing: -.04em;
+    }
+
+    h1 {
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1.12;
+      margin: 22px 0 20px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    h1 span {
+      color: #71879b;
+    }
+
+    .hero-text {
+      max-width: 560px;
+      color: #786B78;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .button-primary {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .button-primary:hover {
+      background: #76566D;
+      transform: translateY(-2px);
+    }
+
+    .button-primary:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .button-dark {
+      background: #F2E8ED;
+      color: var(--navy);
+    }
+
+    .button-dark:hover {
+      background: #EEE2E9;
+    }
+
+    .button-dark.is-marked {
+      background: #EEF5F1;
+      color: var(--green);
+      border: 1px solid #A9C7B8;
+    }
+
+    .button-gold {
+      background: var(--gold-soft);
+      color: var(--navy);
+      width: 100%;
+    }
+
+    .button-gold:hover {
+      background: #D7AFC1;
+    }
+
+    .text-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .text-link span {
+      color: var(--gold);
+      margin-left: 5px;
+    }
+
+    .hero-note {
+      font-size: 12px;
+      color: #8B7D89;
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #658C79;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+
+    .hero-visual {
+      height: 390px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at center, #eef3f6 0, #f8fafb 48%, #fff 72%);
+      overflow: hidden;
+    }
+
+    .visual-orbit {
+      position: absolute;
+      border: 1px solid #EFE4EA;
+      border-radius: 50%;
+      width: 350px;
+      height: 350px;
+    }
+
+    .orbit-two {
+      width: 440px;
+      height: 440px;
+      border-style: dashed;
+      opacity: .7;
+    }
+
+    .document-card {
+      width: 245px;
+      height: 315px;
+      background: #fff;
+      border: 1px solid #EDE2E8;
+      box-shadow: 0 24px 60px rgba(35, 62, 88, 0.11);
+      padding: 22px 23px;
+      position: relative;
+      z-index: 1;
+      transform: rotate(-4deg);
+      border-radius: 10px;
+    }
+
+    .doc-top,
+    .doc-footer {
+      font-size: 8px;
+      letter-spacing: .12em;
+      color: #938391;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .doc-symbol {
+      font: 72px Georgia, serif;
+      color: var(--gold);
+      margin-top: 24px;
+      line-height: 1;
+    }
+
+    .doc-title {
+      font: 800 21px/1.3 Manrope, sans-serif;
+      color: var(--navy);
+      letter-spacing: .02em;
+      margin-top: 8px;
+    }
+
+    .doc-rule {
+      height: 2px;
+      background: var(--gold);
+      width: 38px;
+      margin: 18px 0;
+    }
+
+    .doc-lines {
+      display: grid;
+      gap: 8px;
+    }
+
+    .doc-lines i {
+      height: 3px;
+      background: #F2E8ED;
+      width: 100%;
+      display: block;
+    }
+
+    .doc-lines i:nth-child(2) { width: 82%; }
+    .doc-lines i:nth-child(3) { width: 92%; }
+    .doc-lines i:nth-child(4) { width: 62%; }
+
+    .doc-footer {
+      position: absolute;
+      bottom: 20px;
+      left: 23px;
+      right: 23px;
+    }
+
+    .floating-tag {
+      position: absolute;
+      z-index: 2;
+      background: #fff;
+      box-shadow: 0 8px 28px rgba(27, 51, 69, 0.1);
+      border: 1px solid #edf0f2;
+      border-radius: 7px;
+      padding: 11px 14px;
+      font-size: 10px;
+      letter-spacing: .08em;
+      color: #786B78;
+    }
+
+    .tag-top {
+      top: 45px;
+      right: 12px;
+    }
+
+    .tag-top b {
+      color: var(--gold);
+      margin-left: 12px;
+    }
+
+    .tag-bottom {
+      bottom: 48px;
+      left: 8px;
+      letter-spacing: 0;
+      font-size: 11px;
+    }
+
+    .tag-bottom span {
+      color: var(--green);
+      font-weight: bold;
+      margin-right: 8px;
+    }
+
+    /* ==========================================================================
+       ПАНЕЛЬ ПРОГРЕССА
+       ========================================================================== */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) auto;
+      gap: 18px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 20px 0;
+      align-items: center;
+    }
+
+    .stats-strip > div:not(.progress-actions) {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-right: 1px solid var(--line);
+      padding-right: 12px;
+    }
+
+    .stats-strip strong {
+      font: 800 22px Manrope, sans-serif;
+      color: var(--navy);
+    }
+
+    .stats-strip span {
+      font-size: 13px;
+      color: #786B78;
+    }
+
+    .progress-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .stats-caption {
+      font-size: 11px;
+      letter-spacing: .12em;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .reset-link {
+      border: 1px solid #EADDE5;
+      background: #fff;
+      color: #786B78;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: .15s;
+    }
+
+    .reset-link:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    /* ==========================================================================
+       РАЗДЕЛ 01: ИЗУЧЕНИЕ КОНСТИТУЦИИ
+       ========================================================================== */
+    .section {
+      padding-block: 86px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 40px;
+      margin-bottom: 32px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(29px, 3.3vw, 40px);
+      line-height: 1.2;
+      margin: 12px 0 0;
+      color: var(--navy);
+    }
+
+    .section-heading > p {
+      max-width: 440px;
+      margin: 0;
+      color: #786B78;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .notice {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: #FAF4F7;
+      border: 1px solid #F1E6EC;
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin-bottom: 24px;
+    }
+
+    .notice-icon {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #F1E6EC;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .notice p {
+      font-size: 13px;
+      color: #786B78;
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .notice b {
+      color: var(--navy);
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .topic-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px 18px;
+      min-height: 255px;
+      transition: .2s;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topic-card:hover {
+      border-color: #CBB5C6;
+      box-shadow: 0 12px 32px rgba(27, 51, 69, 0.05);
+      transform: translateY(-3px);
+    }
+
+    .topic-featured {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .topic-number {
+      font-size: 11px;
+      letter-spacing: .11em;
+      color: #6f7f90;
+      font-weight: 700;
+    }
+
+    .topic-featured .topic-number {
+      color: #CBB5C6;
+    }
+
+    .topic-card.is-done {
+      border-color: #A9C7B8;
+    }
+
+    .topic-card.is-done .topic-number::after {
+      content: attr(data-done-label);
+      color: var(--green);
+    }
+
+    .topic-featured.is-done .topic-number::after {
+      color: #9fd3b9;
+    }
+
+    .topic-icon {
+      font-size: 26px;
+      color: var(--gold);
+      margin: 18px 0 10px;
+    }
+
+    .topic-card h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+
+    .topic-featured h3 {
+      color: #fff;
+    }
+
+    .topic-card p {
+      font-size: 13px;
+      color: #786B78;
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .topic-featured p {
+      color: #c2ccd5;
+    }
+
+    .inline-action {
+      padding: 6px 0;
+      border: 0;
+      background: none;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .topic-featured .inline-action {
+      color: #D7AFC1;
+    }
+
+    .inline-action span {
+      margin-left: 8px;
+    }
+
+    .topic-detail {
+      position: relative;
+      margin-top: 20px;
+      padding: 26px 30px;
+      border: 1px solid #EEE2E9;
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      background: #FCF8FA;
+    }
+
+    .topic-detail h3 {
+      font-size: 23px;
+      color: var(--navy);
+      margin: 8px 0 6px;
+    }
+
+    .detail-articles {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+
+    .topic-detail p {
+      max-width: 840px;
+      color: #786B78;
+      font-size: 14px;
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    .detail-points {
+      margin: 8px 0 16px;
+      padding-left: 20px;
+      color: #665665;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .detail-points li {
+      margin-bottom: 6px;
+    }
+
+    .pitfall-box {
+      background: #fff;
+      border: 1px solid #F0E4EA;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .pitfall-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .pitfall-item {
+      font-size: 13px;
+      color: #786B78;
+      line-height: 1.65;
+      margin-bottom: 8px;
+    }
+
+    .pitfall-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .pitfall-item strong {
+      color: var(--navy);
+    }
+
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .detail-source {
+      font-size: 12px;
+      color: var(--blue);
+      margin-top: 6px;
+    }
+
+    .close-detail {
+      position: absolute;
+      right: 18px;
+      top: 12px;
+      border: 0;
+      background: none;
+      font-size: 25px;
+      color: #8B7D89;
+      cursor: pointer;
+      padding: 4px 10px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 10px 0 14px;
+    }
+
+    .chip-label {
+      font-size: 12px;
+      color: #786B78;
+      font-weight: 600;
+    }
+
+    .chip {
+      border: 1px solid #E8DCE4;
+      background: #fff;
+      color: var(--navy);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: .15s;
+    }
+
+    .chip:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .chip-on {
+      background: #EEF5F1;
+      border-color: #A9C7B8;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .official-link-row {
+      margin-top: 26px;
+      background: #F9F3F6;
+      border-radius: 11px;
+      padding: 19px 21px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .official-link-row > div {
+      display: grid;
+      gap: 3px;
+    }
+
+    .official-link-row b {
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    .official-link-row span {
+      font-size: 13px;
+      color: #786B78;
+    }
+
+
+    .article-navigator { margin-top: 28px; border:1px solid var(--line); border-radius:12px; padding:22px; background:#fff; }
+    .article-navigator-head { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:16px; }
+    .article-navigator-head h3 { margin:0; color:var(--navy); font-size:21px; }
+    .article-navigator-head p { margin:4px 0 0; color:#786B78; font-size:12px; }
+    .article-tools { display:grid; grid-template-columns:1fr 260px; gap:12px; margin-bottom:14px; }
+    .article-tools input,.article-tools select { width:100%; min-width:0; height:44px; border:1px solid #EADDE5; border-radius:8px; padding:0 12px; color:var(--ink); background:#fff; font-size:13px; }
+    .article-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+    .article-result { border:1px solid #F0E5EB; border-radius:9px; padding:13px 15px; min-width:0; }
+    .article-result-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:5px; }
+    .article-result strong { color:var(--navy); font:700 13px Manrope,sans-serif; }
+    .article-result small { color:#8B7D89; font-size:10px; }
+    .article-result p { color:#786A78; font-size:12px; line-height:1.55; margin:0 0 7px; }
+    .article-result a { color:var(--blue); font-size:11px; font-weight:700; }
+    .article-count { color:#8B7D89; font-size:11px; margin:0 0 12px; }
+    .article-more { margin-top:14px; }
+    @media(max-width:700px){ .article-tools{grid-template-columns:1fr;} .article-results{grid-template-columns:1fr;} .article-navigator{padding:16px;} .article-navigator-head{display:block;} }
+
+    /* ==========================================================================
+       РАЗДЕЛ 02: СЛОВАРЬ И КАРТОЧКИ
+       ========================================================================== */
+    .dictionary-section {
+      background: var(--mist);
+    }
+
+    .dictionary-tools {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .search-box {
+      height: 47px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid #EDE2E8;
+      border-radius: 8px;
+      padding: 0 13px;
+      flex: 1;
+      max-width: 480px;
+    }
+
+    .search-box > span {
+      font-size: 22px;
+      color: #928390;
+    }
+
+    .search-box input {
+      border: 0;
+      outline: 0;
+      min-width: 0;
+      flex: 1;
+      font-size: 13px;
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .search-box kbd {
+      font-size: 11px;
+      color: #938391;
+      background: #F8F1F5;
+      padding: 4px 6px;
+      border-radius: 4px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #F1E6EC;
+      padding: 4px;
+      border-radius: 9px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: #786B78;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 2px 6px rgba(27, 51, 69, 0.08);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .filter-chip {
+      border: 1px solid #E8DCE4;
+      background: #fff;
+      color: #786B78;
+      border-radius: 20px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-chip.active,
+    .filter-chip:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .term-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .term-list[hidden] {
+      display: none;
+    }
+
+    .term-item {
+      background: #fff;
+      border: 1px solid #F0E5EB;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    .term-button {
+      width: 100%;
+      border: 0;
+      background: none;
+      padding: 16px 18px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      cursor: pointer;
+    }
+
+    .term-name {
+      font: 700 14px Manrope, sans-serif;
+      color: var(--navy);
+    }
+
+    .term-category {
+      display: block;
+      color: #8B7D89;
+      font-size: 11px;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .term-plus {
+      font-size: 20px;
+      color: var(--gold);
+      transition: .2s;
+    }
+
+    .term-definition {
+      padding: 0 18px 16px;
+      color: #786B78;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .term-definition p {
+      margin: 0 0 10px;
+    }
+
+    .term-item.open .term-plus {
+      transform: rotate(45deg);
+    }
+
+    .empty-state {
+      padding: 30px;
+      text-align: center;
+      color: #786B78;
+      font-size: 14px;
+    }
+
+    .flashcard-stage {
+      display: flex;
+      justify-content: center;
+    }
+
+    .flashcard-stage[hidden] {
+      display: none;
+    }
+
+    .flashcard {
+      width: min(680px, 100%);
+      background: #fff;
+      border: 1px solid #EADDE5;
+      border-radius: 14px;
+      padding: 26px 28px;
+      box-shadow: 0 12px 28px rgba(27, 51, 69, 0.05);
+    }
+
+    .flashcard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .flashcard-counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .flashcard-title {
+      font-size: 24px;
+      color: var(--navy);
+      margin: 16px 0 10px;
+    }
+
+    .flashcard-hint {
+      font-size: 14px;
+      color: #786B78;
+      background: #FAF4F7;
+      border-radius: 10px;
+      padding: 16px;
+      min-height: 84px;
+      line-height: 1.7;
+    }
+
+    .flashcard-hint.revealed {
+      color: var(--ink);
+      background: #FCF8FA;
+      border: 1px solid #F0E4EA;
+    }
+
+    .rating-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0 20px;
+    }
+
+    .flashcard-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+
+    /* ==========================================================================
+       РАЗДЕЛ 03: ТЕСТИРОВАНИЕ
+       ========================================================================== */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: .78fr 1.22fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .quiz-intro {
+      background: var(--navy);
+      border-radius: 14px;
+      padding: 28px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .quiz-symbol {
+      width: 42px;
+      height: 42px;
+      border: 1px solid #A88A9D;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font: 22px Georgia, serif;
+      color: var(--gold-soft);
+      margin-bottom: 20px;
+    }
+
+    .quiz-intro h3 {
+      font-size: 24px;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .quiz-intro p {
+      font-size: 13px;
+      color: #E5D8E1;
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+
+    .quiz-topic-picker {
+      width: 100%;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-topic-picker label {
+      font-size: 12px;
+      color: #E5D8E1;
+      font-weight: 600;
+    }
+
+    .quiz-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #896A80;
+      background: var(--navy2);
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      width: 100%;
+      padding-top: 14px;
+      border-top: 1px solid #76566D;
+      color: var(--gold-soft);
+      font-size: 12px;
+    }
+
+    .quiz-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px 28px;
+      background: #fff;
+    }
+
+    .quiz-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: .12em;
+      color: #786B78;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 5px;
+      background: #F5ECF1;
+      border-radius: 5px;
+      margin: 12px 0 18px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--gold);
+      width: 0%;
+      transition: width .3s;
+    }
+
+    .question-meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .q-tag {
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .q-art {
+      color: #8B7D89;
+    }
+
+    .quiz-card h3 {
+      font-size: 20px;
+      line-height: 1.45;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+
+    .answers {
+      display: grid;
+      gap: 9px;
+    }
+
+    .answer-option {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      border: 1px solid #EFE3E9;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #665665;
+      cursor: pointer;
+      transition: .15s;
+    }
+
+    .answer-option:hover {
+      border-color: #C7AABB;
+    }
+
+    .answer-option.selected {
+      border-color: var(--blue);
+      background: #F8F1F5;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .answer-radio {
+      width: 16px;
+      height: 16px;
+      border: 1px solid #C3A8B9;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .selected .answer-radio::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--blue);
+      border-radius: 50%;
+    }
+
+    .answer-option.correct {
+      border-color: #8FB7A2;
+      background: #EEF5F1;
+      color: var(--navy);
+    }
+
+    .answer-option.wrong {
+      border-color: #D9A7B8;
+      background: #FBF1F5;
+      color: var(--navy);
+    }
+
+    .feedback {
+      margin-top: 15px;
+      padding: 13px 15px;
+      border-radius: 8px;
+      background: #F8F1F5;
+      color: #786B78;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .feedback b {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--navy);
+    }
+
+    .feedback .chip {
+      margin-top: 10px;
+    }
+
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .quiz-controls .button {
+      min-width: 155px;
+    }
+
+    .quiz-result {
+      text-align: center;
+      padding: 16px;
+    }
+
+    .result-score {
+      font: 800 54px Manrope, sans-serif;
+      color: var(--navy);
+      margin: 10px;
+    }
+
+    .quiz-result p {
+      color: #786B78;
+      font-size: 14px;
+    }
+
+    .review-list {
+      text-align: left;
+      margin: 18px 0 8px;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+
+    .review-list h4 {
+      margin: 0 0 10px;
+      font: 700 14px Manrope, sans-serif;
+      color: var(--navy);
+    }
+
+    .review-row {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      color: #786B78;
+    }
+
+    /* ==========================================================================
+       РАЗДЕЛ 04: ИСТОЧНИКИ И ФУТЕР
+       ========================================================================== */
+    .sources-section {
+      background: var(--mist);
+    }
+
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .source-card {
+      position: relative;
+      background: #fff;
+      border: 1px solid #EFE4EA;
+      border-radius: 12px;
+      padding: 23px;
+      min-height: 245px;
+      transition: .2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .source-card:hover {
+      transform: translateY(-3px);
+      border-color: #CDB8C8;
+      box-shadow: 0 12px 30px rgba(27, 51, 69, 0.05);
+    }
+
+    .source-index {
+      font-size: 11px;
+      color: #928390;
+      letter-spacing: .1em;
+      font-weight: 700;
+    }
+
+    .source-arrow {
+      position: absolute;
+      right: 22px;
+      top: 18px;
+      color: var(--gold);
+      font-size: 19px;
+    }
+
+    .source-domain {
+      font-size: 11px;
+      letter-spacing: .12em;
+      color: #8B7D89;
+      margin-top: 20px;
+      font-weight: 700;
+    }
+
+    .source-card h3 {
+      font-size: 21px;
+      color: var(--navy);
+      margin: 5px 0 8px;
+    }
+
+    .source-card p {
+      font-size: 13px;
+      color: #786B78;
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .source-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .source-disclaimer {
+      font-size: 12px;
+      color: #786B78;
+      margin: 18px 0 0;
+    }
+
+    .closing {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      padding-block: 54px;
+    }
+
+    .closing-mark {
+      font: 65px Georgia, serif;
+      color: var(--gold);
+    }
+
+    .closing h2 {
+      font-size: 25px;
+      line-height: 1.35;
+      color: var(--navy);
+      margin: 8px 0 0;
+    }
+
+    .closing .button {
+      margin-left: auto;
+    }
+
+    .footer {
+      min-height: 75px;
+      border-top: 1px solid var(--line);
+      padding: 18px max(32px, calc((100vw - 1160px) / 2));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer .brand {
+      font-size: 15px;
+    }
+
+    .footer .brand-mark {
+      width: 25px;
+      height: 25px;
+      font-size: 14px;
+    }
+
+    .footer > span {
+      font-size: 12px;
+      color: #786B78;
+    }
+
+    /* ==========================================================================
+       ВСТРОЕННОЕ МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ / УВЕДОМЛЕНИЯ (БЕЗ ALERT/CONFIRM)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 40, 63, 0.55);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-box {
+      width: min(440px, 100%);
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px 26px;
+      box-shadow: 0 20px 50px rgba(20, 40, 63, 0.25);
+      border: 1px solid var(--line);
+    }
+
+    .modal-box h4 {
+      margin: 0 0 8px;
+      font: 700 18px Manrope, sans-serif;
+      color: var(--navy);
+    }
+
+    .modal-box p {
+      font-size: 14px;
+      color: #786B78;
+      margin: 0 0 20px;
+      line-height: 1.65;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       АДАПТИВНОСТЬ (ПЛАНШЕТЫ И СМАРТФОНЫ)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .nav { gap: 17px; }
+      .header-tools { gap:6px; }
+      .header-cta { display: none; }
+      .topic-grid { grid-template-columns: repeat(2, 1fr); }
+      .dictionary-tools { align-items: stretch; flex-direction: column; }
+      .search-box { max-width: none; width: 100%; }
+      .quiz-layout { grid-template-columns: 1fr; }
+      .hero { min-height: 500px; }
+      .hero-visual { height: 340px; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .progress-actions { grid-column: 1 / -1; justify-content: flex-start; }
+    }
+
+    @media (max-width: 650px) {
+      .section-wrap { width: calc(100% - 36px); }
+      .topbar { height: 66px; padding: 0 18px; }
+      .menu-toggle { display: block; }
+      .nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        padding: 18px;
+        flex-direction: column;
+        gap: 17px;
+      }
+      .nav.open { display: flex; }
+      .nav a { font-size: 15px; }
+      .hero { grid-template-columns: 1fr; padding-block: 44px 28px; gap: 20px; }
+      .hero h1 { font-size: 38px; }
+      .hero-text { font-size: 14px; }
+      .hero-visual { height: 290px; }
+      .document-card { transform: scale(.86) rotate(-4deg); }
+      .stats-strip { grid-template-columns: 1fr; gap: 12px; padding: 16px 0; }
+      .stats-strip > div:not(.progress-actions) { border-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+      .section { padding-block: 60px; }
+      .section-heading { display: block; margin-bottom: 24px; }
+      .section-heading > p { margin-top: 12px; font-size: 13px; }
+      .section-heading h2 { font-size: 28px; }
+      .topic-grid { grid-template-columns: 1fr; gap: 10px; }
+      .topic-card { min-height: auto; }
+      .topic-detail { padding: 20px 18px; }
+      .official-link-row { align-items: flex-start; flex-direction: column; }
+      .term-list { grid-template-columns: 1fr; }
+      .flashcard { padding: 20px 18px; }
+      .quiz-intro { padding: 22px; }
+      .quiz-intro h3 br { display: none; }
+      .quiz-card { padding: 20px 16px; }
+      .quiz-card h3 { font-size: 17px; }
+      .quiz-controls { flex-direction: column; }
+      .quiz-controls .button { width: 100%; }
+      .source-grid { grid-template-columns: 1fr; }
+      .source-card { min-height: auto; }
+      .closing { gap: 14px; flex-wrap: wrap; }
+      .closing-mark { font-size: 47px; }
+      .closing h2 { font-size: 20px; }
+      .closing .button { margin-left: 0; }
+      .footer { padding: 18px; flex-wrap: wrap; }
+      .hero-actions { gap: 14px; flex-wrap: wrap; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  
+    /* ===== Мобильная доработка ===== */
+    html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    body{-webkit-tap-highlight-color:transparent;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+    a,button,.chip,.filter-chip,.answer-option,.term-button{touch-action:manipulation}
+    img,svg,video{max-width:100%;height:auto}
+    .footer{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+    @media(hover:none){.button-primary:hover,.topic-card:hover,.source-card:hover{transform:none}}
+    @media(max-width:900px){.search-box kbd{display:none}}
+    @media(max-width:650px){
+      input,select,textarea{font-size:16px!important}
+      .menu-toggle{width:44px;height:44px;font-size:26px;margin-left:auto;margin-right:6px}
+      .lang-toggle{min-height:44px;min-width:48px}
+      .nav{gap:0;max-height:calc(100dvh - 66px);overflow-y:auto;box-shadow:0 14px 28px #14283f1a}
+      .nav a{padding:13px 4px;font-size:16px;border-bottom:1px solid var(--line)}
+      .nav a:last-child{border-bottom:0}
+      .hero h1{font-size:clamp(32px,10vw,38px)}
+      .hero-actions .button,.official-link-row .button{width:100%}
+      .hero-visual{height:260px}.orbit-one{width:270px;height:270px}.orbit-two{width:340px;height:340px}
+      .button,.chip,.filter-chip,.term-button,.close-detail{min-height:44px}
+      .inline-action{display:inline-flex;align-items:center;min-height:44px}
+      .filter-row{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:-18px;padding-inline:18px;padding-bottom:4px}
+      .filter-row::-webkit-scrollbar{display:none}
+      .filter-chip{flex:0 0 auto;padding:10px 14px;font-size:13px}
+      .answer-option{min-height:48px;font-size:15px;padding:13px 14px}
+      .flashcard .button{min-height:48px}
+      .topic-card p,.term-definition,.feedback,.notice p,.source-card p,.case-intro p{font-size:14px}
+      .eyebrow,.topic-number,.source-domain,.case-label{font-size:11px}
+      .case-disclaimer,.source-disclaimer,.footer>span{font-size:12px}
+      .term-definition,.topic-detail p,.quiz-card h3{overflow-wrap:anywhere}
+      .modal-backdrop{padding:16px}
+      .modal-box{max-height:calc(100dvh - 32px);overflow-y:auto}
+      .modal-box .button{min-height:46px}
+    }
+    @media(max-width:380px){.topbar{padding-inline:12px}.brand{font-size:17px}.hero h1{font-size:30px}.section-heading h2{font-size:25px}.document-card{transform:scale(.78) rotate(-4deg)}}
+    @media(max-height:480px) and (orientation:landscape){.hero{min-height:auto}}
+  </style>
+</head>
+<body>
+  <!-- Шапка сайта -->
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="QANUN — главная">
+      <span class="brand-mark">Q</span><span>QANUN<span class="brand-dot">.</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#constitution">Конституция</a>
+      <a href="#dictionary">Словарь</a>
+      <a href="#quiz">Тестирование</a>
+      <a href="#sources">Источники</a>
+    </nav>
+    <div class="header-tools"><button class="lang-toggle" id="langToggle" type="button" aria-label="Қазақ тіліне ауысу">ҚАЗ</button><a class="header-cta" href="#constitution">Начать изучение <span>↗</span></a></div>
+  </header>
+
+  <main>
+    <!-- Главный экран -->
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ПРАВОВОЕ ОБРАЗОВАНИЕ · КАЗАХСТАН</div>
+        <h1>Изучай право.<br><span>Понимай Конституцию.</span></h1>
+        <p class="hero-text">Интерактивный учебный справочник для студентов юридических специальностей. Разбирайся в нормах и понятиях, тренируйся на карточках и тестах и отслеживай свой прогресс.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#constitution">Перейти к изучению <span>→</span></a>
+          <a class="text-link" href="#dictionary">Открыть словарь <span>↗</span></a>
+        </div>
+        <div class="hero-note"><span class="live-dot"></span> Прогресс сохраняется локально в браузере (без регистрации)</div>
+      </div>
+
+      <div class="hero-visual" aria-label="Иллюстрация книги и правового документа">
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+        <div class="document-card">
+          <div class="doc-top"><span>QANUN / STUDY NOTE</span><span>01—26</span></div>
+          <div class="doc-symbol">§</div>
+          <div class="doc-title">КОНСТИТУЦИОННОЕ<br>ПРАВО</div>
+          <div class="doc-rule"></div>
+          <div class="doc-lines"><i></i><i></i><i></i><i></i></div>
+          <div class="doc-footer">REPUBLIC OF KAZAKHSTAN</div>
+        </div>
+        <div class="floating-tag tag-top">ОСНОВЫ ПРАВА <b>01</b></div>
+        <div class="floating-tag tag-bottom"><span>✓</span> Тренажёр + прогресс</div>
+      </div>
+    </section>
+
+    <!-- Панель отслеживания прогресса -->
+    <section class="stats-strip section-wrap" aria-label="Сводка прогресса">
+      <div><strong id="statTopics">0/4</strong><span>Тем изучено</span></div>
+      <div><strong id="statTerms">0/28</strong><span>Терминов выучено</span></div>
+      <div><strong id="statBest">0%</strong><span>Лучший тест</span></div>
+      <div class="progress-actions">
+        <span class="stats-caption" id="statOverall">ОБЩИЙ ПРОГРЕСС · 0%</span>
+        <button class="reset-link" id="resetProgress" type="button" title="Сбросить сохранённый прогресс">Сбросить</button>
+      </div>
+    </section>
+
+    <!-- Раздел 01: Изучение Конституции -->
+    <section class="section section-wrap" id="constitution">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">РАЗДЕЛ 01</div>
+          <h2>Изучение Конституции</h2>
+        </div>
+        <p>Переходи к учебным темам, сверяйся с ориентирами по статьям Конституции РК и проверяй разграничение смежных понятий.</p>
+      </div>
+
+      <div class="notice">
+        <span class="notice-icon">i</span>
+        <p><b>Важно:</b> учебные пояснения и схемы разграничений на сайте носят ознакомительный характер. Для точного цитирования, подготовки к семинарам и проверки актуальной редакции обращайся к официальным текстам Конституции и нормативных правовых актов.</p>
+      </div>
+
+      <div class="topic-grid" id="topicGrid">
+        <article class="topic-card topic-featured">
+          <div class="topic-number">01 / РАЗДЕЛ I</div>
+          <div class="topic-icon">⌂</div>
+          <h3>Конституционный строй</h3>
+          <p>Основы государства, суверенитет, республиканская форма правления, унитарное устройство и принципы деятельности.</p>
+          <button class="inline-action" data-topic="basics" type="button">Изучить тему <span>→</span></button>
+        </article>
+
+        <article class="topic-card">
+          <div class="topic-number">02 / РАЗДЕЛ II</div>
+          <div class="topic-icon">◎</div>
+          <h3>Права и свободы</h3>
+          <p>Конституционный статус человека и гражданина, гарантии, обязанности и конституционные пределы ограничений.</p>
+          <button class="inline-action" data-topic="rights" type="button">Изучить тему <span>→</span></button>
+        </article>
+
+        <article class="topic-card">
+          <div class="topic-number">03 / РАЗДЕЛЫ III–IX</div>
+          <div class="topic-icon">⚖</div>
+          <h3>Государственные органы</h3>
+          <p>Президент, Курултай, Правительство, Қазақстан Халық Кеңесі, Конституционный Суд и правозащитные механизмы.</p>
+          <button class="inline-action" data-topic="government" type="button">Изучить тему <span>→</span></button>
+        </article>
+
+        <article class="topic-card">
+          <div class="topic-number">04 / РАЗДЕЛЫ V–XI</div>
+          <div class="topic-icon">▤</div>
+          <h3>Конституция и право</h3>
+          <p>Высшая юридическая сила, прямое действие, конституционный контроль и порядок изменения Конституции.</p>
+          <button class="inline-action" data-topic="law" type="button">Изучить тему <span>→</span></button>
+        </article>
+      </div>
+
+
+      <div class="article-navigator" id="articleNavigator">
+        <div class="article-navigator-head">
+          <div><h3 id="articleNavTitle">Навигатор по статьям</h3><p id="articleNavIntro">Найди статью по номеру, ключевому слову или разделу Конституции</p></div>
+        </div>
+        <div class="article-tools">
+          <input id="articleSearch" type="search" placeholder="Например: 12, судебная защита, Курултай" autocomplete="off">
+          <select id="articleSectionFilter" aria-label="Фильтр по разделу"><option value="all">Все разделы</option></select>
+        </div>
+        <p class="article-count" id="articleCount" aria-live="polite">Показано 15 из 96 статей</p>
+        <div class="article-results" id="articleResults"></div>
+        <button class="button button-dark article-more" id="articleMore" type="button">Показать ещё</button>
+      </div>
+
+      <!-- Раскрывающаяся карточка темы -->
+      <div class="topic-detail" id="topicDetail" hidden>
+        <button class="close-detail" id="closeDetail" type="button" aria-label="Закрыть">×</button>
+        <div class="eyebrow" id="detailEyebrow">УЧЕБНАЯ ТЕМА</div>
+        <h3 id="detailTitle"></h3>
+        <div class="detail-articles" id="detailArticles"></div>
+        <p id="detailText"></p>
+        <div id="detailExtra"></div>
+        <div class="detail-source" id="detailSource"></div>
+      </div>
+
+      <div class="official-link-row">
+        <div>
+          <b>Действующая Конституция Республики Казахстан (2026)</b>
+          <span>Новая Конституция: 11 разделов, 96 статей; действует с 1 июля 2026 года. Конституция 1995 года утратила силу.</span>
+        </div>
+        <a class="button button-dark" href="https://www.gov.kz/article/232335?lang=ru" target="_blank" rel="noopener">Открыть официальный текст ↗</a>
+      </div>
+    </section>
+
+    <!-- Раздел 02: Юридический словарь и карточки -->
+    <section class="section dictionary-section" id="dictionary">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">РАЗДЕЛ 02</div>
+            <h2>Юридический словарь и карточки</h2>
+          </div>
+          <p>Ищи термины с привязкой к нормам или переключись в режим карточек для самопроверки перед коллоквиумом.</p>
+        </div>
+
+        <div class="dictionary-tools">
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="termSearch" type="search" placeholder="Найти термин, статью или признак..." autocomplete="off">
+            <kbd>Ctrl K</kbd>
+          </label>
+          <div class="mode-switch" role="group" aria-label="Режим отображения словаря">
+            <button class="mode-btn active" id="modeList" type="button">Список</button>
+            <button class="mode-btn" id="modeCards" type="button">Карточки (Flashcards)</button>
+          </div>
+        </div>
+
+        <div class="filter-row" id="filterRow">
+          <button class="filter-chip active" data-filter="all" type="button">Все</button>
+          <button class="filter-chip" data-filter="constitutional" type="button">Конституционное право</button>
+          <button class="filter-chip" data-filter="state" type="button">Государство</button>
+          <button class="filter-chip" data-filter="rights" type="button">Права человека</button>
+        </div>
+
+        <div class="term-list" id="termList" aria-live="polite"></div>
+        <div class="flashcard-stage" id="flashcardStage" hidden aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden>По вашему запросу ничего не найдено. Попробуй изменить поисковую фразу или фильтр.</div>
+      </div>
+    </section>
+
+    <!-- Раздел 03: Тестирование -->
+    <section class="section section-wrap quiz-section" id="quiz">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">РАЗДЕЛ 03</div>
+          <h2>Проверь свои знания</h2>
+        </div>
+        <p>Выбирай тему или проходи общий тест, смотри разбор каждой нормы и повторяй только те вопросы, где допущены ошибки.</p>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="quiz-intro">
+          <div class="quiz-symbol">?</div>
+          <h3>Практикум по<br>конституционному праву</h3>
+          <p>Вопросы перемешиваются при каждом запуске. После ответа открывается пояснение и кнопка перехода к нужной теме.</p>
+          <div class="quiz-topic-picker">
+            <label for="quizTopicSelect">Режим или тема теста:</label>
+            <select id="quizTopicSelect" class="quiz-select">
+              <option value="all">Все темы (общий тест · 13 вопросов)</option>
+              <option value="mistakes">Работа над ошибками</option>
+              <option value="cases">Ситуационные задачи · применение норм</option>
+              <option value="basics">Тема 01 · Конституционный строй</option>
+              <option value="rights">Тема 02 · Права и свободы</option>
+              <option value="government">Тема 03 · Государственные органы</option>
+              <option value="law">Тема 04 · Конституция и право</option>
+            </select>
+            <button class="button button-gold" id="restartWithTopic" type="button">Запустить выбранный тест</button>
+          </div>
+          <div class="case-intro">
+          <span class="case-label">ПРАКТИЧЕСКОЕ ПРИМЕНЕНИЕ</span>
+          <h3>Ситуационные задачи</h3>
+          <p>Анализируй факты, находи применимую статью, выбирай правовой аргумент и читай разбор после ответа. Кейсы учебные и не заменяют анализ полного текста нормы и отраслевого законодательства.</p>
+        </div>
+        <div class="quiz-meta">
+            <span id="quizPoolCount">▣ Вопросов в раунде: 16</span>
+            <span id="quizMistakeBadge">✕ Ошибок: 0</span>
+          </div>
+        </div>
+
+        <div class="quiz-card" id="quizCard">
+          <div class="quiz-progress-head">
+            <span id="questionCount">ВОПРОС 01 / 16</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="question-meta-row">
+            <span class="q-tag" id="questionTopicTag">ТЕМА</span>
+            <span class="q-art" id="questionArticle"></span>
+          </div>
+          <h3 id="questionText">Загрузка вопроса...</h3>
+          <div class="answers" id="answers"></div>
+          <div class="feedback" id="feedback" hidden></div>
+          <div class="quiz-controls">
+            <button class="button button-primary" id="checkAnswer" type="button" disabled>Проверить ответ</button>
+            <button class="button button-dark" id="nextQuestion" type="button" hidden>Следующий вопрос →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Раздел 04: Правовые источники -->
+    <section class="section sources-section" id="sources">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">РАЗДЕЛ 04</div>
+            <h2>Правовые источники</h2>
+          </div>
+          <p>Используй официальные ресурсы для проверки действующих норм, конституционных законов и правовых позиций судов.</p>
+        </div>
+
+        <div class="source-grid">
+          <a class="source-card" href="https://www.gov.kz/article/232335?lang=ru" target="_blank" rel="noopener">
+            <span class="source-index">01</span>
+            <span class="source-arrow">↗</span>
+            <div class="source-domain">GOV.KZ · RU</div>
+            <h3>Официальный текст Конституции</h3>
+            <p>Официальная публикация полного текста Конституции, действующей с 1 июля 2026 года.</p>
+            <span class="source-link">Перейти к источнику ↗</span>
+          </a>
+
+          <a class="source-card" href="https://www.gov.kz/article/232335?lang=kk" target="_blank" rel="noopener">
+            <span class="source-index">02</span>
+            <span class="source-arrow">↗</span>
+            <div class="source-domain">GOV.KZ · KK</div>
+            <h3>Конституция қазақ тілінде</h3>
+            <p>Қолданыстағы Конституцияның қазақ тіліндегі ресми мәтіні.</p>
+            <span class="source-link">Мәтінді ашу ↗</span>
+          </a>
+
+          <a class="source-card" href="https://old.adilet.zan.kz/rus/docs/K2600000000" target="_blank" rel="noopener">
+            <span class="source-index">03</span><span class="source-arrow">↗</span><div class="source-domain">ADILET.ZAN.KZ</div><h3>Әділет — правовая база</h3><p>Карточка действующей Конституции в информационно-правовой системе.</p><span class="source-link">Открыть правовую базу ↗</span>
+          </a>
+          <a class="source-card" href="https://www.gov.kz/memleket/entities/ksrk?lang=ru" target="_blank" rel="noopener">
+            <span class="source-index">04</span>
+            <span class="source-arrow">↗</span>
+            <div class="source-domain">GOV.KZ</div>
+            <h3>Конституционный Суд</h3>
+            <p>Материалы о конституционном контроле и правовые позиции по толкованию конституционных норм при разборе сложных случаев.</p>
+            <span class="source-link">Перейти на сайт ↗</span>
+          </a>
+        </div>
+
+        <p class="source-disclaimer">Ссылки ведут на внешние официальные ресурсы. QANUN — независимый учебный проект и не является государственным сайтом. Материалы предназначены для обучения; в практических делах проверяйте полные тексты Конституции, законов и судебных актов.</p>
+      </div>
+    </section>
+
+    <section class="closing section-wrap">
+      <div class="closing-mark">§</div>
+      <div>
+        <div class="eyebrow">QANUN · STUDY SMART</div>
+        <h2>Знание закона начинается<br>с понимания его основ.</h2>
+      </div>
+      <a class="button button-primary" href="#home">Наверх ↑</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="#home"><span class="brand-mark">Q</span><span>QANUN<span class="brand-dot">.</span></span></a>
+    <span>Учебный проект по конституционному праву РК</span>
+    <span>© 2026 QANUN</span>
+  </footer>
+
+  <!-- Встроенное модальное окно для уведомлений и подтверждения сброса -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h4 id="modalTitle">Подтверждение</h4>
+      <p id="modalMessage"></p>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       УТИЛИТЫ И ХРАНЕНИЕ ПРОГРЕССА (LOCALSTORAGE)
+       ========================================================================== */
+    const $ = id => document.getElementById(id);
+
+    const el = (tag, cls, text) => {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+
+    const shuffle = list => {
+      const copy = [...list];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    };
+
+    const STORAGE_KEY = "qanun_progress_v2";
+    const prog = { topics: [], known: [], best: 0, wrongIds: [] };
+
+    try {
+      const savedData = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      Object.assign(prog, savedData);
+      if (!Array.isArray(prog.topics)) prog.topics = [];
+      if (!Array.isArray(prog.known)) prog.known = [];
+      if (!Array.isArray(prog.wrongIds)) prog.wrongIds = [];
+    } catch (err) {
+      // Игнорируем ограничения доступа к localStorage в изолированных iframe
+    }
+
+    const saveProgress = () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(prog));
+      } catch (err) {}
+    };
+
+    const toggleInArray = (arr, val) => {
+      const idx = arr.indexOf(val);
+      if (idx < 0) arr.push(val);
+      else arr.splice(idx, 1);
+      saveProgress();
+      return idx < 0;
+    };
+
+    const goToSection = id => {
+      const target = $(id);
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+    };
+
+    /* ==========================================================================
+       КАСТОМНОЕ МОДАЛЬНОЕ ОКНО (ЗАМЕНА ALERT / CONFIRM)
+       ========================================================================== */
+    function showDialog({ title, message, confirmText = "ОК", cancelText = null, onConfirm = null }) {
+      const backdrop = $("modalBackdrop");
+      const actions = $("modalActions");
+      $("modalTitle").textContent = title;
+      $("modalMessage").textContent = message;
+      actions.innerHTML = "";
+
+      if (cancelText) {
+        const cancelBtn = el("button", "button button-dark", cancelText);
+        cancelBtn.type = "button";
+        cancelBtn.onclick = () => { backdrop.hidden = true; };
+        actions.append(cancelBtn);
+      }
+
+      const okBtn = el("button", "button button-primary", confirmText);
+      okBtn.type = "button";
+      okBtn.onclick = () => {
+        backdrop.hidden = true;
+        if (typeof onConfirm === "function") onConfirm();
+      };
+      actions.append(okBtn);
+
+      backdrop.hidden = false;
+      okBtn.focus();
+    }
+
+    $("modalBackdrop").addEventListener("click", e => {
+      if (e.target === $("modalBackdrop")) $("modalBackdrop").hidden = true;
+    });
+
+    /* ==========================================================================
+       ДАННЫЕ: УЧЕБНЫЕ ТЕМЫ И РАЗГРАНИЧЕНИЯ ПОНЯТИЙ
+       ========================================================================== */
+    const topics = {
+      basics:{title:"Конституционный строй",kkTitle:"Конституциялық құрылыс",eyebrow:"ТЕМА 01 · ОСНОВЫ",kkEyebrow:"1-ТАҚЫРЫП · НЕГІЗДЕР",articles:"Раздел I · статьи 1–11",kkArticles:"I бөлім · 1–11-баптар",text:"Раздел I закрепляет основы государства и принципы организации публичной власти. Казахстан определяется как демократическое, светское, правовое и социальное унитарное государство с президентской формой правления.",kkText:"I бөлім мемлекеттің негіздерін және жария билікті ұйымдастыру қағидаттарын бекітеді. Қазақстан демократиялық, зайырлы, құқықтық және әлеуметтік унитарлық мемлекет, басқару нысаны — президенттік республика.",points:["Статья 1: высшие ценности — человек, его жизнь, права и свободы.","Статья 2: унитарное государство; президентская республика; столица — Астана.","Статья 3: основополагающие принципы деятельности государства и приоритет человеческого капитала, образования, науки и инноваций.","Статья 4: народ — единственный источник государственной власти; власть осуществляется непосредственно и через государственные органы.","Статья 9: казахский язык — государственный; русский официально употребляется наряду с ним в государственных организациях и органах местного самоуправления."],kkPoints:["1-бап: ең жоғары құндылықтар — адам, оның өмірі, құқықтары мен бостандықтары.","2-бап: унитарлық мемлекет; президенттік республика; астанасы — Астана.","3-бап: мемлекеттің негізгі қызмет қағидаттары және адами капитал, білім, ғылым мен инновациялардың басымдығы.","4-бап: халық — мемлекеттік биліктің бірден-бір бастауы; билік тікелей және мемлекеттік органдар арқылы жүзеге асырылады.","9-бап: қазақ тілі — мемлекеттік тіл; орыс тілі мемлекеттік ұйымдар мен жергілікті өзін-өзі басқару органдарында онымен қатар ресми қолданылады."],pitfalls:[{pair:"Форма правления и форма устройства",note:"Президентская республика описывает организацию высшей власти; унитарное государство — территориальное устройство."},{pair:"Государственный и официально употребляемый язык",note:"Статья 9 не называет русский язык вторым государственным: она отдельно устанавливает его официальное употребление в указанных организациях."}],kkPitfalls:[{pair:"Басқару нысаны және мемлекеттік құрылым нысаны",note:"Президенттік республика жоғары биліктің ұйымдастырылуын, ал унитарлық мемлекет аумақтық құрылымды сипаттайды."},{pair:"Мемлекеттік және ресми қолданылатын тіл",note:"9-бап орыс тілін екінші мемлекеттік тіл деп атамайды, оның көрсетілген ұйымдарда ресми қолданылуын бөлек белгілейді."}],terms:["Суверенитет","Демократия","Правовое государство","Унитарное государство","Республиканская форма правления"],source:"Проверяй точные формулировки по статьям 1–11 официального текста Конституции."},
+      rights:{title:"Права, свободы и обязанности",kkTitle:"Құқықтар, бостандықтар мен міндеттер",eyebrow:"ТЕМА 02 · ЛИЧНОСТЬ",kkEyebrow:"2-ТАҚЫРЫП · ТҰЛҒА",articles:"Раздел II · статьи 12–41",kkArticles:"II бөлім · 12–41-баптар",text:"Раздел II определяет конституционный статус личности. При анализе важно установить, кому принадлежит конкретное право — каждому человеку или только гражданину, а также проверить допустимые пределы ограничений.",kkText:"II бөлім жеке тұлғаның конституциялық мәртебесін айқындайды. Талдау кезінде нақты құқықтың әр адамға ма, әлде тек азаматқа ма тиесілі екенін және оны шектеудің рұқсат етілген шектерін анықтау маңызды.",points:["Статья 12 закрепляет признание правосубъектности, защиту прав и свобод, судебную защиту и квалифицированную юридическую помощь в соответствии с законом.","Раздел охватывает личные, политические, экономические, социальные и культурные права, а также обязанности.","Статьи 38–40 закрепляют отдельные обязанности, включая уплату законно установленных платежей, защиту страны и сохранение культурного наследия.","Статья 41 устанавливает условия и пределы ограничения прав и свобод."],kkPoints:["12-бап құқық субъектілігін тануды, құқықтар мен бостандықтарды қорғауды, сот арқылы қорғалуды және заңға сәйкес білікті заң көмегін алуды бекітеді.","Бөлім жеке, саяси, экономикалық, әлеуметтік және мәдени құқықтарды, сондай-ақ міндеттерді қамтиды.","38–40-баптар заңды түрде белгіленген төлемдерді төлеу, елді қорғау және мәдени мұраны сақтау сияқты міндеттерді бекітеді.","41-бап құқықтар мен бостандықтарды шектеудің шарттары мен шектерін белгілейді."],pitfalls:[{pair:"Каждый и гражданин",note:"Сопоставляй субъект нормы с точной формулировкой статьи: универсальное «каждый» нельзя автоматически заменять словом «гражданин»."},{pair:"Право и предел его ограничения",note:"Ограничение должно иметь законное основание и соответствовать конституционным целям и пределам статьи 41."}],kkPitfalls:[{pair:"Әркім және азамат",note:"Норма субъектісін баптың нақты тұжырымымен салыстыр: «әркім» дегенді автоматты түрде «азамат» деп алмастыруға болмайды."},{pair:"Құқық және оны шектеу шегі",note:"Шектеудің заңды негізі болып, 41-баптағы конституциялық мақсаттар мен шектерге сай болуы керек."}],terms:["Гражданство","Правоспособность","Дееспособность","Равенство перед законом","Свобода слова","Презумпция невиновности"],source:"Для конкретного права открывай соответствующую статью Раздела II и профильный закон."},
+      government:{title:"Государственные органы",kkTitle:"Мемлекеттік органдар",eyebrow:"ТЕМА 03 · ВЛАСТЬ",kkEyebrow:"3-ТАҚЫРЫП · БИЛІК",articles:"Разделы III–IX · статьи 42–91",kkArticles:"III–IX бөлімдер · 42–91-баптар",text:"Новая Конституция устанавливает обновлённую систему органов и институтов. Не переноси в конспекты прежнюю модель без проверки: законодательный орган называется Курултай, отдельно предусмотрен Қазақстан Халық Кеңесі, а также должность Вице-Президента.",kkText:"Жаңа Конституция органдар мен институттардың жаңартылған жүйесін белгілейді. Бұрынғы модельді тексерусіз конспектке көшірме: заң шығарушы орган Құрылтай деп аталады, Қазақстан Халық Кеңесі жеке институт ретінде және Вице-Президент лауазымы көзделген.",points:["Раздел III, статьи 42–51: Президент и Вице-Президент.","Раздел IV, статьи 52–62: Курултай.","Раздел V, статьи 63–69: Правительство.","Раздел VI, статьи 70–71: Қазақстан Халық Кеңесі.","Раздел VII, статьи 72–75: Конституционный Суд.","Разделы VIII–IX, статьи 76–91: правосудие, прокуратура, правозащитные механизмы, местное управление и самоуправление."],kkPoints:["III бөлім, 42–51-баптар: Президент және Вице-Президент.","IV бөлім, 52–62-баптар: Құрылтай.","V бөлім, 63–69-баптар: Үкімет.","VI бөлім, 70–71-баптар: Қазақстан Халық Кеңесі.","VII бөлім, 72–75-баптар: Конституциялық Сот.","VIII–IX бөлімдер, 76–91-баптар: сот төрелігі, прокуратура, құқық қорғау тетіктері, жергілікті басқару және өзін-өзі басқару."],pitfalls:[{pair:"Курултай и Правительство",note:"Курултай относится к законодательной ветви; Правительство осуществляет исполнительную власть. Их полномочия нужно различать по соответствующим разделам."},{pair:"Қазақстан Халық Кеңесі",note:"Это самостоятельный конституционный институт Раздела VI, а не подразделение Правительства или палата Курултая."}],kkPitfalls:[{pair:"Құрылтай және Үкімет",note:"Құрылтай заң шығарушы билікке жатады; Үкімет атқарушы билікті жүзеге асырады. Олардың өкілеттіктерін тиісті бөлімдер бойынша ажырату керек."},{pair:"Қазақстан Халық Кеңесі",note:"Бұл VI бөлімде бекітілген дербес конституциялық институт, Үкіметтің бөлімшесі немесе Құрылтай палатасы емес."}],terms:["Разделение властей","Компетенция","Государственный орган","Должностное лицо"],source:"Сверяй компетенцию каждого органа по соответствующему разделу Конституции и профильным конституционным законам."},
+      law:{title:"Конституция и система права",kkTitle:"Конституция және құқық жүйесі",eyebrow:"ТЕМА 04 · ПРАВО",kkEyebrow:"4-ТАҚЫРЫП · ҚҰҚЫҚ",articles:"Статья 5; Разделы VII, X–XI · статьи 72–75, 92–96",kkArticles:"5-бап; VII, X–XI бөлімдер · 72–75, 92–96-баптар",text:"Конституция обладает высшей юридической силой и прямым действием. Она задаёт основу правовой системы, а её нормы обязательны для государственных органов, организаций, должностных лиц и граждан.",kkText:"Конституция ең жоғары заңдық күшке және тікелей қолданылуға ие. Ол құқық жүйесінің негізін белгілейді, ал оның нормалары мемлекеттік органдар, ұйымдар, лауазымды тұлғалар және азаматтар үшін міндетті.",points:["Статья 5: высшая юридическая сила и прямое действие Конституции; официальное опубликование актов, затрагивающих права, свободы и обязанности граждан.","Раздел VII, статьи 72–75: Конституционный Суд.","Раздел X, статьи 92–93: внесение изменений и дополнений в Конституцию.","Статья 94: новая Конституция вступила в силу 1 июля 2026 года; прежняя Конституция прекратила действие.","Статьи 95–96: заключительные и переходные положения."],kkPoints:["5-бап: Конституцияның ең жоғары заңдық күші мен тікелей қолданылуы; азаматтардың құқықтары, бостандықтары мен міндеттеріне қатысты актілерді ресми жариялау.","VII бөлім, 72–75-баптар: Конституциялық Сот.","X бөлім, 92–93-баптар: Конституцияға өзгерістер мен толықтырулар енгізу.","94-бап: жаңа Конституция 2026 жылғы 1 шілдеде күшіне енді; бұрынғы Конституцияның күші тоқтады.","95–96-баптар: қорытынды және өтпелі ережелер."],pitfalls:[{pair:"Высшая юридическая сила и прямое действие",note:"Первое означает верховенство Конституции в системе актов; второе — возможность непосредственного применения её норм в пределах их содержания."},{pair:"Действующая и прежняя Конституция",note:"С 1 июля 2026 года применяется новая Конституция. Старые статьи и институты нельзя цитировать как действующие без специального основания."}],kkPitfalls:[{pair:"Ең жоғары заңдық күш және тікелей қолданылу",note:"Біріншісі Конституцияның құқықтық актілер жүйесіндегі үстемдігін, екіншісі оның нормаларын мазмұны шегінде тікелей қолдану мүмкіндігін білдіреді."},{pair:"Қолданыстағы және бұрынғы Конституция",note:"2026 жылғы 1 шілдеден бастап жаңа Конституция қолданылады. Бұрынғы баптар мен институттарды арнайы негізсіз қолданыстағы норма ретінде келтіруге болмайды."}],terms:["Конституция","Конституционализм","Конституционная законность","Конституционный контроль","Прямое действие Конституции","Высшая юридическая сила"],source:"Для цитирования используй официальный текст новой Конституции и проверяй актуальность связанных законов."}
+    };
+
+    /* ==========================================================================
+       ДАННЫЕ: СЛОВАРЬ (28 ТЕРМИНОВ)
+       ========================================================================== */
+    const terms = [
+      ["Конституция", "constitutional", "Основной закон государства, обладающий высшей юридической силой и закрепляющий основы конституционного строя, организацию власти и правовой статус личности.", "Основы РК"],
+      ["Конституционализм", "constitutional", "Политико-правовая система и доктрина, основанные на ограничении публичной власти правом, признании конституции и гарантировании прав и свобод человека.", "Теория КП"],
+      ["Конституционное право", "constitutional", "Ведущая отрасль права, регулирующая основы конституционного строя, права и свободы человека и гражданина, организацию и функционирование государственной власти.", "Отрасль права"],
+      ["Конституционная законность", "constitutional", "Режим точного и неуклонного соблюдения и исполнения норм Конституции всеми государственными органами, должностными лицами, организациями и гражданами.", "Законность"],
+      ["Конституционный контроль", "constitutional", "Деятельность уполномоченных органов по проверке соответствия законов и иных нормативных актов Конституции в целях охраны конституционного строя и прав личности.", "Конституционный Суд"],
+      ["Прямое действие Конституции", "constitutional", "Свойство конституционных норм непосредственно регулировать общественные отношения и применяться на всей территории страны без обязательного опосредования иным актом.", "Применение норм"],
+      ["Высшая юридическая сила", "constitutional", "Свойство Конституции, означающее её верховенство над всеми иными нормативными правовыми актами государства, которые не могут ей противоречить.", "Иерархия НПА"],
+      ["Нормативное постановление", "constitutional", "Письменный официальный документ установленной формы, принимаемый уполномоченным органом (в том числе Конституционным Судом в пределах компетенции), содержащий правовые нормы.", "Источники права"],
+      ["Республиканский референдум", "constitutional", "Всенародное голосование по проектам изменений и дополнений в Конституцию, законам и иным наиболее важным вопросам государственной жизни.", "Прямая демократия"],
+      ["Суверенитет", "state", "Верховенство государственной власти внутри страны и независимость государства во внешних отношениях.", "Основы строя"],
+      ["Демократия", "state", "Форма организации политической власти и устройства общества, при которой народ признаётся источником власти и участвует в её осуществлении непосредственно или через представителей.", "Народовластие"],
+      ["Правовое государство", "state", "Государство, в котором организация и деятельность публичной власти подчинены праву, а права и свободы человека признаются, гарантируются и защищаются.", "Принцип права"],
+      ["Социальное государство", "state", "Государство, политика которого направлена на создание условий, обеспечивающих достойную жизнь и свободное развитие человека, поддержку уязвимых групп и социальную защиту.", "Социальная функция"],
+      ["Светское государство", "state", "Государство, в котором религия и религиозные объединения отделены от государства, а государственные органы носят светский характер.", "Светскость"],
+      ["Унитарное государство", "state", "Единое государство, административно-территориальные единицы которого не обладают государственным суверенитетом и не имеют статуса самостоятельных государственных образований.", "Территориальное устройство"],
+      ["Республиканская форма правления", "state", "Форма правления, при которой высшие органы государственной власти избираются на определённый срок или формируются в установленном законом порядке и несут юридическую ответственность.", "Форма правления"],
+      ["Разделение властей", "state", "Принцип организации государственной власти, предполагающий разграничение законодательной, исполнительной и судебной функций и систему сдержек и противовесов.", "Организация власти"],
+      ["Компетенция", "state", "Совокупность установленных нормативными правовыми актами предметов ведения и полномочий (прав и обязанностей) государственного органа или должностного лица.", "Полномочия"],
+      ["Государственный орган", "state", "Образованное в установленном порядке структурное звено государственного аппарата, наделённое собственной компетенцией для реализации государственных функций.", "Система органов"],
+      ["Должностное лицо", "state", "Лицо, постоянно, временно или по специальному полномочию осуществляющее функции представителя власти либо организационно-распорядительные или административно-хозяйственные функции.", "Публичная служба"],
+      ["Гражданство", "rights", "Устойчивая правовая связь человека с государством, выражающаяся в совокупности их взаимных прав, обязанностей и ответственности.", "Статус гражданина"],
+      ["Правоспособность", "rights", "Признаваемая законом способность лица иметь субъективные права и нести юридические обязанности.", "Правовой статус"],
+      ["Дееспособность", "rights", "Способность лица своими осознанными действиями приобретать и осуществлять гражданские права, создавать для себя юридические обязанности и исполнять их.", "Правовой статус"],
+      ["Равенство перед законом", "rights", "Конституционный принцип, согласно которому все равны перед законом и судом, а дискриминация по мотивам происхождения, социального, должностного и имущественного положения, пола, расы, национальности, языка и отношения к религии запрещается.", "Равноправие"],
+      ["Свобода слова", "rights", "Конституционное право свободно искать, получать, передавать и распространять информацию любым не запрещённым законом способом при соблюдении установленных законом пределов.", "Личные и политические права"],
+      ["Неприкосновенность частной жизни", "rights", "Право человека на защиту личной и семейной тайны, тайны вкладов, переписки, телефонных переговоров и иных сообщений, а также неприкосновенность жилища.", "Личные права"],
+      ["Презумпция невиновности", "rights", "Конституционный принцип уголовного процесса, согласно которому лицо считается невиновным в совершении преступления, пока его виновность не будет признана вступившим в законную силу приговором суда.", "Судебная защита"],
+      ["Конституционные обязанности", "rights", "Возложенные Конституцией на каждого или на гражданина обязательные правила поведения (например, соблюдение Конституции и законов, уважение прав других лиц, уплата законно установленных налогов).", "Обязанности"]
+    ];
+
+    const termKK = {
+      "Конституция":["Конституция","Мемлекеттің ең жоғары заңдық күші бар негізгі заңы; конституциялық құрылыстың негіздерін, билік ұйымдастырылуын және тұлғаның құқықтық мәртебесін бекітеді."],
+      "Конституционализм":["Конституционализм","Жария билікті құқықпен шектеуге, Конституцияны тануға және адам құқықтары мен бостандықтарын кепілдендіруге негізделген саяси-құқықтық жүйе мен доктрина."],
+      "Конституционное право":["Конституциялық құқық","Конституциялық құрылыс негіздерін, адам мен азаматтың құқықтары мен бостандықтарын, мемлекеттік биліктің ұйымдастырылуы мен қызметін реттейтін құқық саласы."],
+      "Конституционная законность":["Конституциялық заңдылық","Конституция нормаларын мемлекеттік органдардың, лауазымды тұлғалардың, ұйымдар мен азаматтардың дәл және мүлтіксіз сақтауы."],
+      "Конституционный контроль":["Конституциялық бақылау","Конституциялық құрылысты және тұлға құқықтарын қорғау мақсатында заңдар мен өзге нормативтік актілердің Конституцияға сәйкестігін тексеру қызметі."],
+      "Прямое действие Конституции":["Конституцияның тікелей қолданылуы","Конституция нормаларының өзге актімен міндетті түрде нақтыланбай-ақ тікелей қолданылу қасиеті."],
+      "Высшая юридическая сила":["Ең жоғары заңдық күш","Конституцияның өзге нормативтік құқықтық актілерден үстем болуы және олардың оған қайшы келмеуі."],
+      "Нормативное постановление":["Нормативтік қаулы","Уәкілетті орган қабылдайтын, құқық нормаларын қамтитын ресми жазбаша акт."],
+      "Республиканский референдум":["Республикалық референдум","Мемлекеттік маңызы бар мәселелер бойынша азаматтардың бүкілхалықтық дауыс беруі."],
+      "Суверенитет":["Егемендік","Мемлекеттік биліктің ел ішіндегі үстемдігі және сыртқы қатынастардағы тәуелсіздігі."],
+      "Демократия":["Демократия","Халық биліктің бастауы болып танылатын және оны тікелей не өкілдері арқылы жүзеге асыратын саяси жүйе."],
+      "Правовое государство":["Құқықтық мемлекет","Мемлекеттік билік құқыққа бағынатын, адам құқықтары мен бостандықтары танылатын, кепілдендірілетін және қорғалатын мемлекет."],
+      "Социальное государство":["Әлеуметтік мемлекет","Адамның лайықты өмір сүруі мен еркін дамуына жағдай жасауға және әлеуметтік қорғауға бағытталған мемлекет."],
+      "Светское государство":["Зайырлы мемлекет","Дін мен діни бірлестіктер мемлекеттен бөлінген, мемлекеттік органдары зайырлы сипаттағы мемлекет."],
+      "Унитарное государство":["Унитарлық мемлекет","Әкімшілік-аумақтық бөліктері мемлекеттік егемендікке ие емес біртұтас мемлекет."],
+      "Республиканская форма правления":["Республикалық басқару нысаны","Мемлекеттің жоғары органдары белгілі бір мерзімге сайланатын немесе заңда белгіленген тәртіппен құрылатын басқару нысаны."],
+      "Разделение властей":["Билікті бөлу","Заң шығарушы, атқарушы және сот билігі функцияларын ажырату және олардың өзара тежемелік әрі тепе-теңдік жүйесі."],
+      "Компетенция":["Құзырет","Мемлекеттік органның немесе лауазымды тұлғаның нормативтік актілермен белгіленген қарауына жататын мәселелері мен өкілеттіктерінің жиынтығы."],
+      "Государственный орган":["Мемлекеттік орган","Мемлекеттік функцияларды жүзеге асыру үшін белгіленген тәртіппен құрылған және өз құзыреті бар мемлекеттік аппарат бөлігі."],
+      "Должностное лицо":["Лауазымды тұлға","Билік өкілі функцияларын немесе ұйымдастырушылық-өкімдік не әкімшілік-шаруашылық функцияларды жүзеге асыратын тұлға."],
+      "Гражданство":["Азаматтық","Адамның мемлекетпен тұрақты құқықтық байланысы, өзара құқықтар, міндеттер мен жауапкершілік арқылы көрінеді."],
+      "Правоспособность":["Құқық қабілеттілігі","Тұлғаның құқықтарға ие болу және заңдық міндеттерді атқару қабілеті."],
+      "Дееспособность":["Әрекет қабілеттілігі","Тұлғаның өз әрекеттерімен құқықтарға ие болу, оларды жүзеге асыру және міндеттерді орындау қабілеті."],
+      "Равенство перед законом":["Заң алдындағы теңдік","Барлығының заң мен сот алдында тең болуы және кемсітуге жол бермеу қағидаты."],
+      "Свобода слова":["Сөз бостандығы","Заңмен тыйым салынбаған тәсілдермен ақпаратты іздеу, алу, беру және тарату құқығы."],
+      "Неприкосновенность частной жизни":["Жеке өмірге қол сұғылмаушылық","Жеке және отбасылық құпияны, хат-хабар мен өзге хабарламалар құпиясын және тұрғын үйге қол сұғылмауын қорғау құқығы."],
+      "Презумпция невиновности":["Кінәсіздік презумпциясы","Адамның кінәсі заңды күшіне енген сот үкімімен дәлелденгенге дейін оның кінәсіз деп есептелуі."],
+      "Конституционные обязанности":["Конституциялық міндеттер","Конституцияда әр адамға немесе азаматқа жүктелген міндетті мінез-құлық қағидалары. "]
+    };
+
+    const catName = {
+      constitutional: "КОНСТИТУЦИОННОЕ ПРАВО",
+      state: "ГОСУДАРСТВО",
+      rights: "ПРАВА ЧЕЛОВЕКА"
+    };
+
+    const topicName = {
+      basics: "Конституционный строй",
+      rights: "Права и свободы",
+      government: "Государственные органы",
+      law: "Конституция и право"
+    };
+
+    const topicNameKK = {basics:"Конституциялық құрылыс",rights:"Құқықтар мен бостандықтар",government:"Мемлекеттік органдар",law:"Конституция және құқық"};
+
+    const constitutionSections = [
+      {n:1,first:1,last:11,ru:"Основы конституционного строя",kk:"Конституциялық құрылыс негіздері"},
+      {n:2,first:12,last:41,ru:"Основные права, свободы и обязанности",kk:"Негізгі құқықтар, бостандықтар мен міндеттер"},
+      {n:3,first:42,last:51,ru:"Президент",kk:"Президент"},
+      {n:4,first:52,last:62,ru:"Курултай",kk:"Құрылтай"},
+      {n:5,first:63,last:69,ru:"Правительство",kk:"Үкімет"},
+      {n:6,first:70,last:71,ru:"Қазақстан Халық Кеңесі",kk:"Қазақстан Халық Кеңесі"},
+      {n:7,first:72,last:75,ru:"Конституционный Суд",kk:"Конституциялық Сот"},
+      {n:8,first:76,last:86,ru:"Правосудие, прокуратура и правозащитные механизмы",kk:"Сот төрелігі, прокуратура және құқық қорғау тетіктері"},
+      {n:9,first:87,last:91,ru:"Местное государственное управление и самоуправление",kk:"Жергілікті мемлекеттік басқару және өзін-өзі басқару"},
+      {n:10,first:92,last:93,ru:"Внесение изменений и дополнений в Конституцию",kk:"Конституцияға өзгерістер мен толықтырулар енгізу"},
+      {n:11,first:94,last:96,ru:"Заключительные и переходные положения",kk:"Қорытынды және өтпелі ережелер"}
+    ];
+    const articleNotes = {
+      1:["Высшие ценности государства","Мемлекеттің ең жоғары құндылықтары"],
+      2:["Унитарное устройство, президентская форма правления, столица и неизменяемые основы государства","Унитарлық құрылым, президенттік басқару, елорда және мемлекеттің өзгермейтін негіздері"],
+      3:["Основополагающие принципы деятельности государства","Мемлекет қызметінің негізгі қағидаттары"],
+      4:["Народ как источник власти; формы осуществления государственной власти","Халық — билік бастауы; мемлекеттік билікті жүзеге асыру нысандары"],
+      5:["Действующее право, высшая юридическая сила и прямое действие Конституции","Қолданыстағы құқық, Конституцияның ең жоғары заңдық күші және тікелей қолданылуы"],
+      9:["Государственный язык и официальное употребление русского языка","Мемлекеттік тіл және орыс тілінің ресми қолданылуы"],
+      12:["Правосубъектность, защита прав, судебная защита и юридическая помощь","Құқық субъектілігі, құқықтарды қорғау, сот арқылы қорғалу және заң көмегі"],
+      13:["Гражданство Республики Казахстан","Қазақстан Республикасының азаматтығы"],
+      15:["Признание и гарантии прав и свобод человека","Адам құқықтары мен бостандықтарын тану және кепілдіктері"],
+      16:["Равенство перед законом и судом","Заң мен сот алдындағы теңдік"],
+      17:["Право на жизнь","Өмір сүру құқығы"],
+      18:["Личная свобода и неприкосновенность","Жеке бас бостандығы мен оған қол сұғылмаушылық"],
+      19:["Презумпция невиновности и право не свидетельствовать против себя и близких","Кінәсіздік презумпциясы және өзіне, жұбайына, жақын туыстарына қарсы айғақ бермеу құқығы"],
+      21:["Неприкосновенность частной жизни и защита персональных данных","Жеке өмірге қол сұғылмаушылық және дербес деректерді қорғау"],
+      23:["Свобода слова и информации","Сөз және ақпарат бостандығы"],
+      35:["Участие граждан в управлении делами государства","Азаматтардың мемлекет ісін басқаруға қатысуы"],
+      36:["Обязанность соблюдать Конституцию и законодательство","Конституция мен заңнаманы сақтау міндеті"],
+      41:["Конституционные условия и пределы ограничения прав и свобод","Құқықтар мен бостандықтарды шектеудің конституциялық шарттары мен шектері"],
+      42:["Статус Президента как главы государства","Президенттің мемлекет басшысы ретіндегі мәртебесі"],
+      43:["Избрание Президента и требования к кандидату","Президентті сайлау және кандидатқа қойылатын талаптар"],
+      46:["Конституционные полномочия Президента","Президенттің конституциялық өкілеттіктері"],
+      49:["Назначение и статус Вице-Президента","Вице-Президентті тағайындау және мәртебесі"],
+      52:["Статус и основы организации Курултая","Құрылтайдың мәртебесі мен ұйымдастырылу негіздері"],
+      63:["Статус и организация Правительства","Үкіметтің мәртебесі мен ұйымдастырылуы"],
+      70:["Статус Қазақстан Халық Кеңесі","Қазақстан Халық Кеңесінің мәртебесі"],
+      71:["Полномочия Қазақстан Халық Кеңесі","Қазақстан Халық Кеңесінің өкілеттіктері"],
+      72:["Статус и состав Конституционного Суда","Конституциялық Соттың мәртебесі мен құрамы"],
+      73:["Полномочия Конституционного Суда и обращения граждан","Конституциялық Соттың өкілеттіктері және азаматтардың өтініштері"],
+      75:["Юридические последствия решений Конституционного Суда","Конституциялық Сот шешімдерінің заңдық салдары"],
+      76:["Осуществление правосудия","Сот төрелігін жүзеге асыру"],
+      79:["Обязанность суда обратиться в Конституционный Суд в предусмотренном случае","Көзделген жағдайда соттың Конституциялық Сотқа жүгіну міндеті"],
+      84:["Конституционный статус прокуратуры","Прокуратураның конституциялық мәртебесі"],
+      85:["Уполномоченный по правам человека","Адам құқықтары жөніндегі уәкіл"],
+      86:["Конституционные основы адвокатуры","Адвокатураның конституциялық негіздері"],
+      87:["Местное государственное управление","Жергілікті мемлекеттік басқару"],
+      88:["Маслихаты и их компетенция","Мәслихаттар және олардың құзыреті"],
+      89:["Местные исполнительные органы и акимы","Жергілікті атқарушы органдар және әкімдер"],
+      91:["Местное самоуправление","Жергілікті өзін-өзі басқару"],
+      92:["Порядок внесения изменений и дополнений в Конституцию","Конституцияға өзгерістер мен толықтырулар енгізу тәртібі"],
+      93:["Заключение Конституционного Суда перед референдумом по изменениям","Өзгерістер бойынша референдум алдындағы Конституциялық Сот қорытындысы"],
+      94:["Вступление новой Конституции в силу","Жаңа Конституцияның күшіне енуі"],
+      95:["Переход к новой системе государственных органов","Мемлекеттік органдардың жаңа жүйесіне көшу"],
+      96:["Применение действующих нормативных актов в части, не противоречащей Конституции","Қолданыстағы нормативтік актілерді Конституцияға қайшы келмейтін бөлігінде қолдану"]
+    };
+    const articleEntries = [];
+    constitutionSections.forEach(sec=>{for(let n=sec.first;n<=sec.last;n++)articleEntries.push({number:n,section:sec.n,sectionRu:sec.ru,sectionKk:sec.kk,note:articleNotes[n]||null});});
+    let articleVisibleCount = 15;
+    function renderArticleNavigator(){
+      const kk=document.documentElement.lang==="kk";
+      const query=$("articleSearch").value.trim().toLocaleLowerCase();
+      const section=$("articleSectionFilter").value;
+      const filtered=articleEntries.filter(a=>{
+        const note=a.note?(kk?a.note[1]:a.note[0]):"";
+        const sectionName=kk?a.sectionKk:a.sectionRu;
+        const hay=`${a.number} ${sectionName} ${note} ${kk?"бап":"статья"}`.toLocaleLowerCase();
+        return (section==="all"||String(a.section)===section)&&(!query||hay.includes(query));
+      });
+      const host=$("articleResults"); host.innerHTML="";
+      filtered.slice(0,articleVisibleCount).forEach(a=>{
+        const card=el("article","article-result");
+        const top=el("div","article-result-top");
+        top.append(el("strong",null,kk?`${a.number}-бап`:`Статья ${a.number}`),el("small",null,kk?`${a.section}-бөлім · ${a.sectionKk}`:`Раздел ${a.section} · ${a.sectionRu}`));
+        const summary=a.note?(kk?a.note[1]:a.note[0]):(kk?"Баптың толық мәтінін ресми дереккөзден қараңыз.":"Открой полный текст статьи в официальном источнике.");
+        const link=el("a",null,kk?"Ресми мәтінді ашу ↗":"Открыть официальный текст ↗");
+        link.href=kk?"https://www.gov.kz/article/232335?lang=kk":"https://www.gov.kz/article/232335?lang=ru";
+        link.target="_blank"; link.rel="noopener";
+        card.append(top,el("p",null,summary),link); host.append(card);
+      });
+      $("articleCount").textContent=kk?`${Math.min(filtered.length,articleVisibleCount)} / ${filtered.length} бап көрсетілді`:`Показано ${Math.min(filtered.length,articleVisibleCount)} из ${filtered.length} статей`;
+      $("articleMore").hidden=filtered.length<=articleVisibleCount;
+      $("articleMore").textContent=kk?"Тағы көрсету":"Показать ещё";
+      if(!filtered.length) host.append(el("p","empty-state",kk?"Сәйкес бап табылмады.":"Статьи по запросу не найдены."));
+    }
+    function initArticleNavigator(){
+      const select=$("articleSectionFilter");
+      const kk=document.documentElement.lang==="kk";
+      constitutionSections.forEach(sec=>{const o=document.createElement("option");o.value=String(sec.n);o.textContent=`${sec.n}. ${kk?sec.kk:sec.ru}`;select.append(o);});
+      $("articleSearch").addEventListener("input",()=>{articleVisibleCount=15;renderArticleNavigator();});
+      select.addEventListener("change",()=>{articleVisibleCount=15;renderArticleNavigator();});
+      $("articleMore").addEventListener("click",()=>{articleVisibleCount+=15;renderArticleNavigator();});
+      renderArticleNavigator();
+    }
+
+
+    /* ==========================================================================
+       ОБНОВЛЕНИЕ СВОДКИ ПРОГРЕССА
+       ========================================================================== */
+    function renderStats() {
+      const tDone = prog.topics.length;
+      const kDone = prog.known.length;
+      const best = prog.best || 0;
+      const overall = Math.round(((tDone / 4) + (kDone / terms.length) + (best / 100)) / 3 * 100);
+
+      $("statTopics").textContent = `${tDone}/4`;
+      $("statTerms").textContent = `${kDone}/${terms.length}`;
+      $("statBest").textContent = `${best}%`;
+      const kk = document.documentElement.lang === "kk";
+      $("statOverall").textContent = `${kk ? "ЖАЛПЫ ПРОГРЕСС" : "ОБЩИЙ ПРОГРЕСС"} · ${overall}%`;
+      $("quizMistakeBadge").textContent = kk ? `✕ Қателер: ${prog.wrongIds.length}` : `✕ Ошибок: ${prog.wrongIds.length}`;
+    }
+
+    $("resetProgress").addEventListener("click", () => {
+      showDialog({
+        title: "Сбросить прогресс?",
+        message: "Весь сохранённый прогресс (изученные темы, выученные термины, лучший результат теста и список ошибок) будет очищен.",
+        confirmText: "Да, сбросить",
+        cancelText: "Отмена",
+        onConfirm: () => {
+          prog.topics = [];
+          prog.known = [];
+          prog.best = 0;
+          prog.wrongIds = [];
+          saveProgress();
+          renderStats();
+          markCards();
+          updTodo();
+          renderTerms();
+        }
+      });
+    });
+
+    /* ==========================================================================
+       ЛОГИКА КАРТОЧЕК ТЕМ
+       ========================================================================== */
+    function markCards() {
+      document.querySelectorAll("[data-topic]").forEach(btn => {
+        const card = btn.closest(".topic-card");
+        card.classList.toggle("is-done", prog.topics.includes(btn.dataset.topic));
+        card.querySelector(".topic-number").setAttribute("data-done-label", document.documentElement.lang === "kk" ? " · ОҚЫЛДЫ" : " · ИЗУЧЕНО");
+      });
+    }
+
+    function showTopic(key) {
+      const t = topics[key];
+      const kk = document.documentElement.lang === "kk";
+      document.querySelectorAll("[data-topic]").forEach(b=>b.classList.toggle("active-topic", b.dataset.topic===key));
+      if (!t) return;
+
+      const box = $("topicDetail");
+      $("detailEyebrow").textContent = kk ? t.kkEyebrow : t.eyebrow;
+      $("detailTitle").textContent = kk ? t.kkTitle : t.title;
+      $("detailArticles").textContent = kk ? t.kkArticles : t.articles;
+      $("detailText").textContent = kk ? t.kkText : t.text;
+      $("detailSource").textContent = t.source;
+
+      const extra = $("detailExtra");
+      extra.innerHTML = "";
+
+      const ul = el("ul", "detail-points");
+      (kk ? t.kkPoints : t.points).forEach(p => ul.append(el("li", null, p)));
+
+      const pitBox = el("div", "pitfall-box");
+      pitBox.append(el("div", "pitfall-title", kk ? "Емтиханда жиі ажыратылатын ұғымдар" : "Частые разграничения на экзамене"));
+      (kk ? t.kkPitfalls : t.pitfalls).forEach(item => {
+        const row = el("div", "pitfall-item");
+        row.append(el("strong", null, item.pair + ": "), document.createTextNode(item.note));
+        pitBox.append(row);
+      });
+
+      const rel = el("div", "chip-row");
+      rel.append(el("span", "chip-label", kk ? "Байланысты терминдер:" : "Связанные термины:"));
+      t.terms.forEach(termTitle => {
+        const chipBtn = el("button", "chip", termTitle);
+        chipBtn.type = "button";
+        chipBtn.onclick = () => {
+          $("termSearch").value = termTitle;
+          setFilter("all");
+          setDictMode("list");
+          renderTerms();
+          goToSection("dictionary");
+        };
+        rel.append(chipBtn);
+      });
+
+      const actions = el("div", "detail-actions");
+      const doneBtn = el("button", "button button-dark");
+      doneBtn.type = "button";
+
+      const updateDoneBtn = () => {
+        const isDone = prog.topics.includes(key);
+        doneBtn.textContent = isDone ? (kk ? "✓ Тақырып оқылды" : "✓ Тема изучена") : (kk ? "Оқылды деп белгілеу" : "Отметить как изученную");
+        doneBtn.classList.toggle("is-marked", isDone);
+      };
+      updateDoneBtn();
+
+      doneBtn.onclick = () => {
+        toggleInArray(prog.topics, key);
+        updateDoneBtn();
+        markCards();
+        renderStats();
+      };
+
+      const practiceBtn = el("button", "button button-primary", kk ? "Тақырып бойынша тест →" : "Пройти тест по теме →");
+      practiceBtn.type = "button";
+      practiceBtn.onclick = () => {
+        $("quizTopicSelect").value = key;
+        startQuizBySelection(key);
+        goToSection("quiz");
+      };
+
+      actions.append(doneBtn, practiceBtn);
+      extra.append(ul, pitBox, rel, actions);
+
+      box.hidden = false;
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    document.querySelectorAll("[data-topic]").forEach(btn => {
+      btn.addEventListener("click", () => showTopic(btn.dataset.topic));
+    });
+
+    $("closeDetail").addEventListener("click", () => {
+      $("topicDetail").hidden = true;
+    });
+
+    /* ==========================================================================
+       ЛОГИКА СЛОВАРЯ И КАРТОЧЕК (FLASHCARDS)
+       ========================================================================== */
+    let activeFilter = "all";
+    let dictMode = "list";
+    let cardIndex = 0;
+    let cardRevealed = false;
+
+    const termList = $("termList");
+    const flashcardStage = $("flashcardStage");
+    const filterRow = $("filterRow");
+
+    const todoChip = el("button", "filter-chip");
+    todoChip.dataset.filter = "todo";
+    todoChip.type = "button";
+    filterRow.append(todoChip);
+
+    const updTodo = () => {
+      const remaining = terms.filter(t => !prog.known.includes(t[0])).length;
+      todoChip.textContent = document.documentElement.lang === "kk" ? `Қайталау (${remaining})` : `Повторить (${remaining})`;
+    };
+
+    function setFilter(f) {
+      activeFilter = f;
+      filterRow.querySelectorAll(".filter-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === f);
+      });
+      cardIndex = 0;
+      cardRevealed = false;
+    }
+
+    function getFilteredTerms() {
+      const q = $("termSearch").value.trim().toLocaleLowerCase();
+      return terms.filter(t => {
+        const matchFilter =
+          activeFilter === "all" ||
+          (activeFilter === "todo" ? !prog.known.includes(t[0]) : t[1] === activeFilter);
+        const kkTerm = termKK[t[0]] || [t[0], t[2]];
+        const matchQuery = !q || (t[0] + " " + t[2] + " " + t[3] + " " + kkTerm.join(" ")).toLocaleLowerCase().includes(q);
+        return matchFilter && matchQuery;
+      });
+    }
+
+    function renderTerms() {
+      const found = getFilteredTerms();
+      $("emptyState").hidden = found.length !== 0;
+
+      if (dictMode === "cards") {
+        termList.hidden = true;
+        flashcardStage.hidden = !found.length;
+        renderFlashcard(found);
+        return;
+      }
+
+      flashcardStage.hidden = true;
+      termList.hidden = !found.length;
+      termList.innerHTML = "";
+
+      found.forEach(t => {
+        const [name, cat, defText, tagText] = t;
+        const kk = document.documentElement.lang === "kk";
+        const translated = termKK[name] || [name, defText];
+        const displayName = kk ? translated[0] : name;
+        const displayDef = kk ? translated[1] : defText;
+        const item = el("article", "term-item");
+        const btn = el("button", "term-button");
+        btn.type = "button";
+        btn.setAttribute("aria-expanded", "false");
+
+        const left = el("span");
+        left.append(
+          el("span", "term-name", displayName),
+          el("span", "term-category", `${kk ? ({constitutional:"КОНСТИТУЦИЯЛЫҚ ҚҰҚЫҚ",state:"МЕМЛЕКЕТ",rights:"АДАМ ҚҰҚЫҚТАРЫ"}[cat]) : catName[cat]} · ${kk ? "Ұғым" : tagText}`)
+        );
+        btn.append(left, el("span", "term-plus", "+"));
+
+        const def = el("div", "term-definition");
+        def.hidden = true;
+        def.append(el("p", null, displayDef));
+
+        const markBtn = el("button", "chip");
+        markBtn.type = "button";
+        const updateMark = () => {
+          const isKnown = prog.known.includes(name);
+          markBtn.textContent = isKnown ? (kk ? "✓ Жатталды" : "✓ Выучено") : (kk ? "Жатталды деп белгілеу" : "Отметить как выученное");
+          markBtn.classList.toggle("chip-on", isKnown);
+        };
+        updateMark();
+
+        markBtn.onclick = () => {
+          toggleInArray(prog.known, name);
+          updateMark();
+          updTodo();
+          renderStats();
+        };
+
+        def.append(markBtn);
+
+        btn.onclick = () => {
+          const open = !item.classList.contains("open");
+          item.classList.toggle("open", open);
+          def.hidden = !open;
+          btn.setAttribute("aria-expanded", String(open));
+        };
+
+        item.append(btn, def);
+        termList.append(item);
+      });
+    }
+
+    function renderFlashcard(list = getFilteredTerms()) {
+      flashcardStage.innerHTML = "";
+      if (!list.length) return;
+      if (cardIndex >= list.length) cardIndex = 0;
+
+      const [name, cat, defText, tagText] = list[cardIndex];
+      const kk = document.documentElement.lang === "kk";
+      const translated = termKK[name] || [name, defText];
+      const displayName = kk ? translated[0] : name;
+      const displayDef = kk ? translated[1] : defText;
+      const isKnown = prog.known.includes(name);
+
+      const card = el("div", "flashcard");
+      const top = el("div", "flashcard-top");
+      top.append(
+        el("span", "term-category", `${kk ? ({constitutional:"КОНСТИТУЦИЯЛЫҚ ҚҰҚЫҚ",state:"МЕМЛЕКЕТ",rights:"АДАМ ҚҰҚЫҚТАРЫ"}[cat]) : catName[cat]} · ${kk ? "Ұғым" : tagText}`),
+        el("span", "flashcard-counter", kk ? `${cardIndex + 1} / ${list.length} карточка` : `Карточка ${cardIndex + 1} из ${list.length}`)
+      );
+
+      const title = el("h3", "flashcard-title", displayName);
+      const hint = el(
+        "p",
+        "flashcard-hint",
+        cardRevealed ? displayDef : (kk ? "Анықтаманы еске түсіріп, содан кейін «Анықтаманы көрсету» батырмасын бас." : "Постарайся вспомнить определение, затем нажми «Показать определение».")
+      );
+      if (cardRevealed) hint.classList.add("revealed");
+
+      const revealBtn = el(
+        "button",
+        "button button-dark",
+        cardRevealed ? (kk ? "Анықтаманы жасыру" : "Скрыть определение") : (kk ? "Анықтаманы көрсету" : "Показать определение")
+      );
+      revealBtn.type = "button";
+      revealBtn.onclick = () => {
+        cardRevealed = !cardRevealed;
+        renderFlashcard(list);
+      };
+
+      const ratingRow = el("div", "rating-row");
+      ratingRow.append(el("span", "chip-label", kk ? "Есте сақтауды бағала:" : "Оцени запоминание:"));
+
+      const hardBtn = el("button", "chip", kk ? "Қиын (қайталау)" : "Сложно (повторить)");
+      hardBtn.type = "button";
+      hardBtn.onclick = () => {
+        const idx = prog.known.indexOf(name);
+        if (idx >= 0) {
+          prog.known.splice(idx, 1);
+          saveProgress();
+        }
+        updTodo();
+        renderStats();
+        cardIndex = (cardIndex + 1) % list.length;
+        cardRevealed = false;
+        renderFlashcard(list);
+      };
+
+      const easyBtn = el("button", "chip chip-on", isKnown ? (kk ? "✓ Жатталды" : "✓ Выучено") : (kk ? "Оңай (жатталды)" : "Легко (выучено)"));
+      easyBtn.type = "button";
+      easyBtn.onclick = () => {
+        if (!prog.known.includes(name)) {
+          prog.known.push(name);
+          saveProgress();
+        }
+        updTodo();
+        renderStats();
+        cardIndex = (cardIndex + 1) % list.length;
+        cardRevealed = false;
+        renderFlashcard(list);
+      };
+
+      ratingRow.append(hardBtn, easyBtn);
+
+      const navRow = el("div", "flashcard-nav");
+      const prevBtn = el("button", "button button-dark", kk ? "← Артқа" : "← Назад");
+      prevBtn.type = "button";
+      prevBtn.onclick = () => {
+        cardIndex = (cardIndex - 1 + list.length) % list.length;
+        cardRevealed = false;
+        renderFlashcard(list);
+      };
+
+      const nextBtn = el("button", "button button-primary", kk ? "Келесі →" : "Следующая →");
+      nextBtn.type = "button";
+      nextBtn.onclick = () => {
+        cardIndex = (cardIndex + 1) % list.length;
+        cardRevealed = false;
+        renderFlashcard(list);
+      };
+
+      navRow.append(prevBtn, nextBtn);
+      card.append(top, title, hint, revealBtn, ratingRow, navRow);
+      flashcardStage.append(card);
+    }
+
+    function setDictMode(mode) {
+      dictMode = mode;
+      $("modeList").classList.toggle("active", mode === "list");
+      $("modeCards").classList.toggle("active", mode === "cards");
+      cardRevealed = false;
+      renderTerms();
+    }
+
+    $("modeList").addEventListener("click", () => setDictMode("list"));
+    $("modeCards").addEventListener("click", () => setDictMode("cards"));
+    $("termSearch").addEventListener("input", () => {
+      cardIndex = 0;
+      cardRevealed = false;
+      renderTerms();
+    });
+
+    filterRow.querySelectorAll(".filter-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setFilter(btn.dataset.filter);
+        renderTerms();
+      });
+    });
+
+    const isMac = /Mac|iPhone|iPad/.test(navigator.platform || "");
+    document.querySelector(".search-box kbd").textContent = isMac ? "⌘ K" : "Ctrl K";
+    document.addEventListener("keydown", e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        $("termSearch").focus();
+      }
+    });
+
+    /* ==========================================================================
+       ДАННЫЕ И ЛОГИКА ТЕСТИРОВАНИЯ (16 ВОПРОСОВ)
+       ========================================================================== */
+    const questions = [
+      {id:301,t:"basics",art:"Статья 1",q:"Какие ценности названы высшими ценностями государства?",a:["Человек, его жизнь, права и свободы","Территория и государственные органы","Экономический рост и безопасность","Традиции и государственные символы"],c:0,e:"Статья 1 прямо называет высшими ценностями человека, его жизнь, права и свободы.",kkq:"Мемлекеттің ең жоғары құндылықтары ретінде не аталған?",kka:["Адам, оның өмірі, құқықтары мен бостандықтары","Аумақ пен мемлекеттік органдар","Экономикалық өсу мен қауіпсіздік","Дәстүрлер мен мемлекеттік рәміздер"],kke:"1-бапта мемлекеттің ең жоғары құндылықтары ретінде адам, оның өмірі, құқықтары мен бостандықтары тікелей аталған."},
+      {id:302,t:"basics",art:"Статья 2",q:"Как Конституция определяет форму государственного устройства и форму правления Казахстана?",a:["Федеративное государство, парламентская республика","Унитарное государство, президентская республика","Конфедерация, смешанная республика","Унитарное государство, монархия"],c:1,e:"Пункт 1 статьи 2 закрепляет унитарное устройство и президентскую форму правления.",kkq:"Конституция Қазақстанның мемлекеттік құрылымы мен басқару нысанын қалай айқындайды?",kka:["Федеративтік мемлекет, парламенттік республика","Унитарлық мемлекет, президенттік республика","Конфедерация, аралас республика","Унитарлық мемлекет, монархия"],kke:"2-баптың 1-тармағы унитарлық құрылымды және президенттік басқару нысанын бекітеді."},
+      {id:303,t:"basics",art:"Статья 4",q:"Кто является единственным источником государственной власти?",a:["Президент","Курултай","Народ Казахстана","Правительство"],c:2,e:"Статья 4 устанавливает, что народ Казахстана — единственный источник государственной власти и носитель Суверенитета.",kkq:"Мемлекеттік биліктің бірден-бір бастауы кім?",kka:["Президент","Құрылтай","Қазақстан халқы","Үкімет"],kke:"4-бапта Қазақстан халқы мемлекеттік биліктің бірден-бір бастауы және Егемендіктің иесі деп бекітілген."},
+      {id:304,t:"law",art:"Статья 5",q:"Какое свойство Конституции прямо закреплено пунктом 2 статьи 5?",a:["Она действует только после принятия отдельного закона","Она имеет высшую юридическую силу и прямое действие","Она равна по силе ведомственным актам","Она применяется только судами"],c:1,e:"Пункт 2 статьи 5 закрепляет высшую юридическую силу и прямое действие Конституции на всей территории страны.",kkq:"5-баптың 2-тармағында Конституцияның қандай қасиеті бекітілген?",kka:["Ол жеке заң қабылданғаннан кейін ғана қолданылады","Ол ең жоғары заңдық күшке ие және тікелей қолданылады","Ол ведомстволық актілермен тең","Ол тек соттарда қолданылады"],kke:"5-баптың 2-тармағы Конституцияның бүкіл ел аумағында ең жоғары заңдық күшін және тікелей қолданылуын бекітеді."},
+      {id:305,t:"basics",art:"Статья 9",q:"Каков статус казахского и русского языков по статье 9?",a:["Оба являются государственными языками","Казахский — государственный; русский официально употребляется наряду с ним в государственных организациях и органах местного самоуправления","Русский запрещён в государственных организациях","Статус языков определяется каждой организацией самостоятельно"],c:1,e:"Статья 9 различает государственный статус казахского языка и официальное употребление русского языка в указанных организациях и органах.",kkq:"9-бапқа сәйкес қазақ және орыс тілдерінің мәртебесі қандай?",kka:["Екеуі де мемлекеттік тіл","Қазақ тілі — мемлекеттік тіл; орыс тілі мемлекеттік ұйымдар мен жергілікті өзін-өзі басқару органдарында онымен қатар ресми қолданылады","Мемлекеттік ұйымдарда орыс тіліне тыйым салынған","Тілдердің мәртебесін әр ұйым өзі белгілейді"],kke:"9-бап қазақ тілінің мемлекеттік мәртебесін және орыс тілінің көрсетілген ұйымдарда ресми қолданылуын ажыратады."},
+      {id:306,t:"rights",art:"Статья 12",q:"Какое право закреплено в статье 12?",a:["Право на квалифицированную юридическую помощь в соответствии с законом","Право не соблюдать законы","Право отменять судебные решения","Право занимать любую государственную должность"],c:0,e:"Статья 12 закрепляет право каждого на признание правосубъектности, защиту прав и свобод, судебную защиту и квалифицированную юридическую помощь в соответствии с законом.",kkq:"12-бапта қандай құқық бекітілген?",kka:["Заңға сәйкес білікті заң көмегін алу құқығы","Заңдарды орындамау құқығы","Сот шешімдерінің күшін жою құқығы","Кез келген мемлекеттік лауазымды атқару құқығы"],kke:"12-бап әркімнің құқық субъектілігін тану, құқықтары мен бостандықтарын қорғау, сот арқылы қорғалу және заңға сәйкес білікті заң көмегін алу құқықтарын бекітеді."},
+      {id:307,t:"government",art:"Статья 42",q:"Кем является Президент Республики Казахстан по статье 42?",a:["Главой Правительства","Главой государства и высшим должностным лицом","Председателем Курултая","Руководителем Конституционного Суда"],c:1,e:"Статья 42 определяет Президента как главу государства и высшее должностное лицо.",kkq:"42-бапқа сәйкес Қазақстан Республикасының Президенті кім?",kka:["Үкімет басшысы","Мемлекет басшысы және ең жоғары лауазымды тұлға","Құрылтай төрағасы","Конституциялық Сот басшысы"],kke:"42-бап Президентті мемлекет басшысы және ең жоғары лауазымды тұлға ретінде айқындайды."},
+      {id:308,t:"government",art:"Раздел IV · статьи 52–62",q:"Как называется законодательный орган в новой конституционной модели?",a:["Парламент","Курултай","Қазақстан Халық Кеңесі","Конституционный Суд"],c:1,e:"Раздел IV новой Конституции посвящён Курултаю. В учебных материалах о действующей модели нельзя автоматически переносить прежнее наименование «Парламент».",kkq:"Жаңа конституциялық модельде заң шығарушы орган қалай аталады?",kka:["Парламент","Құрылтай","Қазақстан Халық Кеңесі","Конституциялық Сот"],kke:"Жаңа Конституцияның IV бөлімі Құрылтайға арналған. Қолданыстағы модельді сипаттағанда бұрынғы «Парламент» атауын автоматты түрде қолдануға болмайды."},
+      {id:309,t:"government",art:"Раздел VI · статьи 70–71",q:"Как в Конституции оформлен институт Қазақстан Халық Кеңесі?",a:["Как подразделение Правительства","Как отдельный институт, которому посвящён Раздел VI","Как палата Курултая","Как судебный орган"],c:1,e:"Қазақстан Халық Кеңесі выделен в самостоятельный Раздел VI (статьи 70–71). Подробные полномочия необходимо сверять с этими нормами и профильным законом.",kkq:"Қазақстан Халық Кеңесі институты Конституцияда қалай бекітілген?",kka:["Үкіметтің бөлімшесі ретінде","VI бөлім арналған дербес институт ретінде","Құрылтай палатасы ретінде","Сот органы ретінде"],kke:"Қазақстан Халық Кеңесі жеке VI бөлімде (70–71-баптар) бекітілген. Толық өкілеттіктерін осы нормалармен және тиісті заңмен салыстыру қажет."},
+      {id:310,t:"government",art:"Раздел VII · статьи 72–75",q:"Какому органу посвящён Раздел VII?",a:["Конституционному Суду","Правительству","Курултаю","Местным маслихатам"],c:0,e:"Раздел VII новой Конституции посвящён Конституционному Суду (статьи 72–75).",kkq:"VII бөлім қай органға арналған?",kka:["Конституциялық Сотқа","Үкіметке","Құрылтайға","Жергілікті мәслихаттарға"],kke:"Жаңа Конституцияның VII бөлімі Конституциялық Сотқа арналған (72–75-баптар)."},
+      {id:311,t:"law",art:"Статьи 92–93",q:"Каким способом вносятся изменения и дополнения в Конституцию согласно статье 92?",a:["Постановлением Правительства","Всенародным референдумом","Приказом министерства","Решением местного маслихата"],c:1,e:"Статья 92 предусматривает внесение изменений и дополнений в Конституцию всенародным референдумом с соблюдением установленных условий.",kkq:"92-бапқа сәйкес Конституцияға өзгерістер мен толықтырулар қандай жолмен енгізіледі?",kka:["Үкімет қаулысымен","Бүкілхалықтық референдум арқылы","Министрлік бұйрығымен","Жергілікті мәслихат шешімімен"],kke:"92-бап Конституцияға өзгерістер мен толықтыруларды белгіленген талаптарды сақтай отырып, бүкілхалықтық референдум арқылы енгізуді көздейді."},
+      {id:312,t:"law",art:"Статья 94",q:"Когда новая Конституция вступила в силу?",a:["15 марта 2026 года","1 июля 2026 года","30 августа 2026 года","1 января 2027 года"],c:1,e:"Пункт 1 статьи 94 устанавливает дату вступления новой Конституции в силу — 1 июля 2026 года; с этой же даты прежняя Конституция прекратила действие.",kkq:"Жаңа Конституция қашан күшіне енді?",kka:["2026 жылғы 15 наурызда","2026 жылғы 1 шілдеде","2026 жылғы 30 тамызда","2027 жылғы 1 қаңтарда"],kke:"94-баптың 1-тармағы жаңа Конституцияның 2026 жылғы 1 шілдеде күшіне енгенін және осы күннен бастап бұрынғы Конституцияның күші тоқтағанын белгілейді."},
+      {id:313,t:"law",art:"Статья 96",q:"Что устанавливает статья 96 в переходных положениях?",a:["Все прежние нормативные акты автоматически утратили силу","Действующие нормативные акты применяются в части, не противоречащей новой Конституции","Все законы должны быть отменены","Конституционный Суд прекращает деятельность"],c:1,e:"Статья 96 предусматривает применение ранее действовавших нормативных правовых актов в части, не противоречащей Конституции, и необходимость привести законодательство в соответствие с ней.",kkq:"96-бап өтпелі ережелерде нені белгілейді?",kka:["Бұрынғы барлық нормативтік актілер автоматты түрде күшін жойды","Қолданыстағы нормативтік актілер жаңа Конституцияға қайшы келмейтін бөлігінде қолданылады","Барлық заңдар күшін жоюы тиіс","Конституциялық Сот қызметін тоқтатады"],kke:"96-бап бұрын қолданыста болған нормативтік құқықтық актілердің Конституцияға қайшы келмейтін бөлігінде қолданылуын және заңнаманы оған сәйкестендіру қажеттігін көздейді."}
+    ];
+
+    // Ситуационные задачи: учебные примеры для тренировки применения норм Конституции.
+    const scenarioQuestions = [
+      { id: 201, t: "rights", art: "Статья 12 · Судебная защита", q: "Ситуация: гражданину отказали принять заявление в суд, сославшись только на устное распоряжение руководителя учреждения. Какую конституционную гарантию следует проверить в первую очередь?", a: ["Право на судебную защиту", "Право на участие в выборах", "Право на частную собственность", "Право на государственную службу"], c: 0, e: "Статья 12 закрепляет право каждого на судебную защиту прав и свобод. В реальном деле нужно также изучить процессуальный закон и основания отказа.", kkq: "Жағдаят: азаматтың сотқа өтініш беруінен мекеме басшысының ауызша нұсқауына сүйеніп бас тартылды. Ең алдымен қандай конституциялық кепілдікті тексеру керек?", kka: ["Сот арқылы қорғалу құқығы", "Сайлауға қатысу құқығы", "Жеке меншік құқығы", "Мемлекеттік қызметке кіру құқығы"], kke: "12-бап әркімнің өз құқықтары мен бостандықтарын сот арқылы қорғау құқығын бекітеді. Нақты істе процестік заң мен бас тарту негіздерін де тексеру қажет." },
+      { id: 202, t: "law", art: "Статья 5 · Высшая юридическая сила", q: "Ситуация: ведомственный приказ содержит правило, противоречащее Конституции. На какой конституционный принцип следует сослаться при правовом анализе?", a: ["Приказ всегда имеет приоритет", "Конституция имеет высшую юридическую силу и прямое действие", "Ведомство самостоятельно меняет Конституцию", "Противоречие не имеет юридического значения"], c: 1, e: "Статья 5 устанавливает высшую юридическую силу и прямое действие Конституции. Для практического вывода дополнительно проверяют компетенцию органа и порядок оспаривания акта.", kkq: "Жағдаят: ведомстволық бұйрықта Конституцияға қайшы ереже бар. Құқықтық талдау кезінде қай конституциялық қағидаға сүйену керек?", kka: ["Бұйрық әрқашан басым", "Конституцияның жоғары заңдық күші және тікелей қолданылуы", "Ведомство Конституцияны өзі өзгертеді", "Қайшылықтың заңдық маңызы жоқ"], kke: "5-бап Конституцияның жоғары заңдық күші мен тікелей қолданылуын бекітеді. Практикалық қорытынды үшін органның құзыреті мен актіге дау айту тәртібін де тексеру керек." },
+      { id: 203, t: "basics", art: "Статья 4 · Источник власти", q: "Ситуация: группа лиц заявляет, что вправе присвоить государственную власть без выборов и референдума. Какое положение Конституции прямо опровергает такое утверждение?", a: ["Народ — единственный источник государственной власти; присвоение власти преследуется по закону", "Власть принадлежит только местным органам", "Государственная власть не регулируется Конституцией", "Любая группа может объявить себя органом власти"], c: 0, e: "Статья 4 называет народ единственным источником государственной власти и прямо запрещает её присвоение." , kkq: "Жағдаят: бір топ адам сайлау мен референдумсыз мемлекеттік билікті иеленуге құқылы екенін мәлімдейді. Конституцияның қай нормасы бұл пікірді жоққа шығарады?", kka: ["Халық — мемлекеттік биліктің бірден-бір бастауы; билікті иемдену заң бойынша қудаланады", "Билік тек жергілікті органдарға тиесілі", "Мемлекеттік билік Конституциямен реттелмейді", "Кез келген топ өзін билік органы деп жариялай алады"], kke: "4-бап халықты мемлекеттік биліктің бірден-бір бастауы деп таниды және билікті иемденуге тыйым салады." },
+      { id: 204, t: "basics", art: "Статья 9 · Языковой статус", q: "Ситуация: в государственной организации спорят о статусе казахского и русского языков. Как корректно передать содержание статьи 9?", a: ["Оба языка названы государственными", "Казахский — государственный; русский официально употребляется наряду с ним в государственных организациях и органах местного самоуправления", "Русский язык запрещён", "Каждая организация сама выбирает государственный язык"], c: 1, e: "Статья 9 различает статус государственного языка и официальное употребление русского языка в указанных организациях и органах. Не следует смешивать эти формулировки.", kkq: "Жағдаят: мемлекеттік ұйымда қазақ және орыс тілдерінің мәртебесіне қатысты дау туындады. 9-баптың мазмұнын қалай дұрыс түсіндіруге болады?", kka: ["Екі тіл де мемлекеттік тіл деп аталған", "Қазақ тілі — мемлекеттік тіл; орыс тілі мемлекеттік ұйымдар мен жергілікті өзін-өзі басқару органдарында онымен қатар ресми қолданылады", "Орыс тіліне тыйым салынған", "Әр ұйым мемлекеттік тілді өзі таңдайды"], kke: "9-бап мемлекеттік тіл мәртебесі мен орыс тілінің көрсетілген ұйымдарда ресми қолданылуын ажыратады. Бұл тұжырымдарды араластырмау керек." },
+      { id: 205, t: "law", art: "Статья 94 · Действие Конституции во времени", q: "Ситуация: в учебной работе студент цитирует Конституцию 1995 года как действующую после 1 июля 2026 года. Как исправить вывод?", a: ["Оставить ссылку без изменений", "Указать, что с 1 июля 2026 года действует новая Конституция, а прежняя прекратила действие", "Считать обе Конституции равными по силе", "Считать новую Конституцию проектом"], c: 1, e: "Статья 94 устанавливает вступление новой Конституции в силу с 1 июля 2026 года и одновременное прекращение действия ранее принятой Конституции. Для цитирования нужно использовать действующий текст.", kkq: "Жағдаят: студент оқу жұмысында 2026 жылғы 1 шілдеден кейін 1995 жылғы Конституцияны қолданыстағы құжат ретінде келтіреді. Қорытындыны қалай түзету керек?", kka: ["Сілтемені өзгертпеу", "2026 жылғы 1 шілдеден бастап жаңа Конституция күшіне енгенін, ал бұрынғы Конституцияның күші тоқтағанын көрсету", "Екі Конституцияның заңдық күші бірдей деп санау", "Жаңа Конституцияны жоба деп есептеу"], kke: "94-бап жаңа Конституцияның 2026 жылғы 1 шілдеде күшіне енуін және бұрынғы Конституцияның қолданысы тоқтауын белгілейді. Дәйексөз үшін қолданыстағы мәтінді пайдалану қажет." },
+      { id: 206, t: "government", art: "Раздел VI · Статьи 70–71", q: "Ситуация: в конституционной схеме новый институт Қазақстан Халық Кеңесі ошибочно включили в структуру Правительства. Как исправить схему?", a: ["Оставить внутри Правительства", "Показать как отдельный институт, которому посвящён Раздел VI", "Объединить с Конституционным Судом", "Удалить как несуществующий институт"], c: 1, e: "Новая Конституция выделяет Қазақстан Халық Кеңесі в самостоятельный Раздел VI (статьи 70–71). Его статус и полномочия следует изучать по этим нормам и профильному конституционному закону.", kkq: "Жағдаят: конституциялық сызбада жаңа Қазақстан Халық Кеңесі институты Үкіметтің құрамына қате енгізілген. Сызбаны қалай түзету керек?", kka: ["Үкімет құрамында қалдыру", "VI бөлім арналған дербес институт ретінде көрсету", "Конституциялық Сотпен біріктіру", "Қолданыста жоқ институт ретінде алып тастау"], kke: "Жаңа Конституция Қазақстан Халық Кеңесін VI бөлімде (70–71-баптар) жеке институт ретінде бекітеді. Оның мәртебесі мен өкілеттіктерін осы нормалар және тиісті конституциялық заң бойынша зерделеу керек." },
+      { id: 207, t: "government", art: "Раздел IV · Статьи 52–62", q: "Ситуация: в конспекте студент продолжает называть Парламент законодательным органом действующей конституционной модели. Что нужно проверить и исправить?", a: ["Ничего, модель не изменилась", "Использовать актуальное наименование Курултай и изучить Раздел IV новой Конституции", "Заменить на Правительство", "Заменить на Конституционный Суд"], c: 1, e: "В новой Конституции законодательный орган называется Курултай; ему посвящён Раздел IV (статьи 52–62). Необходимо также изучить точный перечень его полномочий.", kkq: "Жағдаят: студент конспектінде қолданыстағы конституциялық модельдің заң шығарушы органын әлі де Парламент деп атайды. Нені тексеріп, түзету қажет?", kka: ["Ештеңе, модель өзгермеген", "Қолданыстағы Курултай атауын пайдаланып, жаңа Конституцияның IV бөлімін зерделеу", "Үкімет деп өзгерту", "Конституциялық Сот деп өзгерту"], kke: "Жаңа Конституцияда заң шығарушы орган Курултай деп аталады; оған IV бөлім (52–62-баптар) арналған. Оның өкілеттіктерінің нақты тізбесін де зерделеу қажет." },
+      { id: 208, t: "rights", art: "Статья 12 · Юридическая помощь", q: "Ситуация: человек не может самостоятельно разобраться в правовом вопросе и ссылается на конституционную гарантию юридической помощи. Какая формулировка соответствует статье 12?", a: ["Каждый имеет право на квалифицированную юридическую помощь в соответствии с законом", "Юридическая помощь доступна только госслужащим", "Помощь гарантируется только по решению Правительства", "Конституция не упоминает юридическую помощь"], c: 0, e: "Статья 12 признаёт право на получение квалифицированной юридической помощи в соответствии с законом. Условия и порядок её предоставления уточняются отраслевым законодательством.", kkq: "Жағдаят: адам құқықтық мәселені өз бетінше шеше алмай, заң көмегіне қатысты конституциялық кепілдікке сүйенеді. 12-бапқа қай тұжырым сәйкес келеді?", kka: ["Әркім заңға сәйкес білікті заң көмегін алуға құқылы", "Заң көмегі тек мемлекеттік қызметшілерге беріледі", "Көмек тек Үкімет шешімімен кепілдендіріледі", "Конституцияда заң көмегі туралы айтылмаған"], kke: "12-бап заңға сәйкес білікті заң көмегін алу құқығын таниды. Оны көрсету шарттары мен тәртібі салалық заңнамада нақтыланады." },
+      { id: 209, t: "rights", art: "Статья 21 · Частная жизнь и персональные данные", q: "Ситуация: организация без законного основания собирает и использует персональные данные человека. Какую норму Конституции следует проверить в первую очередь?", a: ["Статью 21 о частной жизни и защите персональных данных", "Статью 2 о форме правления", "Статью 9 о государственном языке", "Статью 42 о статусе Президента"], c: 0, e: "Статья 21 гарантирует защиту частной жизни и персональных данных от незаконного сбора, обработки, хранения и использования. Для оценки конкретной ситуации также нужен профильный закон о персональных данных.", kkq: "Жағдаят: ұйым адамның дербес деректерін заңды негізсіз жинап, пайдаланады. Ең алдымен Конституцияның қай нормасын тексеру керек?", kka: ["Жеке өмір мен дербес деректерді қорғау туралы 21-бапты", "Басқару нысаны туралы 2-бапты", "Мемлекеттік тіл туралы 9-бапты", "Президент мәртебесі туралы 42-бапты"], kke: "21-бап жеке өмірді және дербес деректерді заңсыз жинаудан, өңдеуден, сақтаудан және пайдаланудан қорғауға кепілдік береді. Нақты жағдайды бағалау үшін дербес деректер туралы салалық заң да қажет." },
+      { id: 210, t: "law", art: "Статья 73 · Обращение граждан в Конституционный Суд", q: "Ситуация: гражданин считает, что нормативный правовой акт непосредственно затрагивает его конституционные права и свободы. Какой механизм предусмотрен статьёй 73?", a: ["Обращение в Конституционный Суд в порядке и на условиях, установленных конституционным законом", "Самостоятельная отмена акта гражданином", "Обращение только к акиму без иных способов защиты", "Автоматическое прекращение действия любого акта после жалобы"], c: 0, e: "Пункт 3 статьи 73 предусматривает рассмотрение Конституционным Судом обращений граждан по нормативным правовым актам, непосредственно затрагивающим их конституционные права и свободы. Порядок и условия обращения устанавливаются конституционным законом.", kkq: "Жағдаят: азамат нормативтік құқықтық акт оның конституциялық құқықтары мен бостандықтарына тікелей әсер етеді деп есептейді. 73-бап қандай тетікті көздейді?", kka: ["Конституциялық заңда белгіленген тәртіппен және шарттармен Конституциялық Сотқа жүгіну", "Азаматтың актіні өз бетінше жоюы", "Қорғаудың өзге тәсілдерінсіз тек әкімге жүгіну", "Шағым түскеннен кейін кез келген актінің автоматты түрде күшін жоюы"], kke: "73-баптың 3-тармағы азаматтардың конституциялық құқықтары мен бостандықтарына тікелей әсер ететін нормативтік құқықтық актілер бойынша өтініштерін Конституциялық Соттың қарауын көздейді. Жүгіну тәртібі мен шарттары конституциялық заңмен белгіленеді." }
+    ];
+
+    const validQuestionIds = new Set([...questions, ...scenarioQuestions].map(q => q.id));
+    const oldWrongCount = prog.wrongIds.length;
+    prog.wrongIds = prog.wrongIds.filter(id => validQuestionIds.has(id));
+    if (prog.wrongIds.length !== oldWrongCount) saveProgress();
+
+    const quizCard = $("quizCard");
+    const quizBody = el("div");
+    quizBody.id = "quizBody";
+    quizBody.append(...quizCard.childNodes);
+
+    const quizRes = el("div", "quiz-result");
+    quizRes.hidden = true;
+    quizCard.append(quizBody, quizRes);
+
+    let run = [];
+    let qi = 0;
+    let score = 0;
+    let sel = null;
+    let answered = false;
+    let wrong = [];
+
+    function startQuizBySelection(modeOrTopic) {
+      let pool;
+      if (modeOrTopic === "cases") {
+        pool = scenarioQuestions;
+      } else if (modeOrTopic === "mistakes") {
+        pool = [...questions, ...scenarioQuestions].filter(q => prog.wrongIds.includes(q.id));
+        if (!pool.length) {
+          const kk = document.documentElement.lang === "kk";
+          showDialog({
+            title: kk ? "Қателер тізімі бос" : "Список ошибок пуст",
+            message: kk ? "Әзірге сақталған қателер жоқ. Алдымен жалпы немесе тақырыптық тесттен өт." : "Сохранённых ошибок пока нет — сначала пройди общий или тематический тест, и сложные вопросы автоматически появятся в этом режиме."
+          });
+          return;
+        }
+      } else if (modeOrTopic && modeOrTopic !== "all") {
+        pool = questions.filter(q => q.t === modeOrTopic);
+      } else {
+        pool = questions;
+      }
+      startQuiz(pool);
+    }
+
+    function startQuiz(list) {
+      run = shuffle(list).map(q => ({
+        ...q,
+        opts: shuffle(q.a.map((text, i) => ({ text, ok: i === q.c })))
+      }));
+      qi = 0;
+      score = 0;
+      wrong = [];
+      quizBody.hidden = false;
+      quizRes.hidden = true;
+      $("quizPoolCount").textContent = document.documentElement.lang === "kk" ? `▣ Раундтағы сұрақтар: ${run.length}` : `▣ Вопросов в раунде: ${run.length}`;
+      drawQuestion();
+    }
+
+    function drawQuestion() {
+      const q = run[qi];
+      sel = null;
+      answered = false;
+
+      $("questionCount").textContent = `ВОПРОС ${String(qi + 1).padStart(2, "0")} / ${String(run.length).padStart(2, "0")}`;
+      $("progressPercent").textContent = `${Math.round((qi / run.length) * 100)}%`;
+      $("progressFill").style.width = `${(qi / run.length) * 100}%`;
+      $("questionTopicTag").textContent = (document.documentElement.lang === "kk" ? topicNameKK[q.t] : topicName[q.t]) || "ТЕМА";
+      const kk = document.documentElement.lang === "kk";
+      $("questionArticle").textContent = kk ? (q.art || "").replace(/Статья/g, "Бап").replace(/статьи/g, "баптар").replace(/Раздел/g, "Бөлім") : (q.art || "");
+      $("questionText").textContent = kk && q.kkq ? q.kkq : q.q;
+      $("answers").innerHTML = "";
+
+      q.opts.forEach((opt, i) => {
+        const optBtn = el("button", "answer-option");
+        optBtn.type = "button";
+        const optionText = kk && q.kka ? q.kka[q.a.indexOf(opt.text)] : opt.text;
+        optBtn.append(el("span", "answer-radio"), el("span", null, optionText || opt.text));
+        optBtn.onclick = () => {
+          if (answered) return;
+          sel = i;
+          $("answers").querySelectorAll(".answer-option").forEach(x => x.classList.remove("selected"));
+          optBtn.classList.add("selected");
+          $("checkAnswer").disabled = false;
+        };
+        $("answers").append(optBtn);
+      });
+
+      $("feedback").hidden = true;
+      $("checkAnswer").hidden = false;
+      $("checkAnswer").disabled = true;
+      $("nextQuestion").hidden = true;
+    }
+
+    function makeTopicChip(key) {
+      const kk = document.documentElement.lang === "kk";
+      const btn = el("button", "chip", kk ? `Тақырыпты қайталау: ${topics[key].kkTitle}` : `Повторить тему: ${topics[key].title}`);
+      btn.type = "button";
+      btn.onclick = () => {
+        goToSection("constitution");
+        showTopic(key);
+      };
+      return btn;
+    }
+
+    $("checkAnswer").addEventListener("click", () => {
+      if (sel === null || answered) return;
+      answered = true;
+      const q = run[qi];
+      const isCorrect = q.opts[sel].ok;
+
+      $("answers").querySelectorAll(".answer-option").forEach((node, i) => {
+        if (q.opts[i].ok) node.classList.add("correct");
+        if (i === sel && !isCorrect) node.classList.add("wrong");
+      });
+
+      if (isCorrect) {
+        score++;
+        const idx = prog.wrongIds.indexOf(q.id);
+        if (idx >= 0) {
+          prog.wrongIds.splice(idx, 1);
+          saveProgress();
+        }
+      } else {
+        wrong.push(q);
+        if (!prog.wrongIds.includes(q.id)) {
+          prog.wrongIds.push(q.id);
+          saveProgress();
+        }
+      }
+      renderStats();
+
+      const fb = $("feedback");
+      fb.innerHTML = "";
+      const kk = document.documentElement.lang === "kk";
+      fb.append(el("b", null, isCorrect ? (kk ? "Дұрыс! " : "Верно! ") : (kk ? "Дұрыс емес. " : "Не совсем верно.")), document.createTextNode(kk && q.kke ? q.kke : q.e));
+      if (!isCorrect) {
+        fb.append(document.createElement("br"), makeTopicChip(q.t));
+      }
+      fb.hidden = false;
+
+      $("checkAnswer").hidden = true;
+      $("nextQuestion").hidden = false;
+      const kkNext = document.documentElement.lang === "kk";
+      $("nextQuestion").textContent = qi === run.length - 1 ? (kkNext ? "Нәтижені көру →" : "Посмотреть результат →") : (kkNext ? "Келесі сұрақ →" : "Следующий вопрос →");
+    });
+
+    $("nextQuestion").addEventListener("click", () => {
+      qi++;
+      if (qi < run.length) drawQuestion();
+      else finishQuiz();
+    });
+
+    $("restartWithTopic").addEventListener("click", () => {
+      startQuizBySelection($("quizTopicSelect").value);
+    });
+
+    function finishQuiz() {
+      const pctNum = Math.round((score / run.length) * 100);
+      if ($("quizTopicSelect").value === "all" || run.length >= 10) {
+        prog.best = Math.max(prog.best || 0, pctNum);
+        saveProgress();
+        renderStats();
+      }
+
+      $("progressPercent").textContent = "100%";
+      $("progressFill").style.width = "100%";
+
+      quizBody.hidden = true;
+      quizRes.hidden = false;
+      quizRes.innerHTML = "";
+
+      const ratio = score / run.length;
+      const kk = document.documentElement.lang === "kk";
+      const head = el("div", "eyebrow", kk ? "ТЕСТ АЯҚТАЛДЫ" : "ТЕСТ ЗАВЕРШЁН");
+      head.style.justifyContent = "center";
+
+      quizRes.append(
+        head,
+        el("div", "result-score", `${score} / ${run.length}`),
+        el("h3", null, ratio === 1 ? (kk ? "Өте жақсы нәтиже!" : "Отличный результат!") : ratio >= 0.65 ? (kk ? "Жақсы жұмыс!" : "Хорошая работа!") : (kk ? "Материалды қайталауды жалғастыр!" : "Продолжай закреплять материал!")),
+        el("p", null, kk ? `Раунд нәтижесі: ${pctNum}% · Ең үздік жалпы нәтиже: ${prog.best || 0}%` : `Результат раунда: ${pctNum}% · Лучший общий результат: ${prog.best || 0}%`)
+      );
+
+      if (wrong.length) {
+        const list = el("div", "review-list");
+        list.append(el("h4", null, kk ? "Қайталау қажет" : "Над чем стоит поработать"));
+        wrong.forEach(q => {
+          const row = el("div", "review-row");
+          row.append(el("span", null, `${kk && q.kkq ? q.kkq : q.q} (${q.art})`), makeTopicChip(q.t));
+          list.append(row);
+        });
+        quizRes.append(list);
+      }
+
+      const acts = el("div", "quiz-controls");
+      acts.style.justifyContent = "center";
+
+      const againBtn = el("button", "button button-primary", kk ? "Қайта өту ↻" : "Пройти заново ↻");
+      againBtn.type = "button";
+      againBtn.onclick = () => startQuizBySelection($("quizTopicSelect").value);
+      acts.append(againBtn);
+
+      if (wrong.length) {
+        const redoBtn = el("button", "button button-dark", kk ? `Қателерді қайталау (${wrong.length})` : `Повторить ошибки (${wrong.length})`);
+        redoBtn.type = "button";
+        const wrongCopy = [...wrong];
+        redoBtn.onclick = () => startQuiz(wrongCopy);
+        acts.append(redoBtn);
+      }
+
+      quizRes.append(acts);
+    }
+
+    /* ==========================================================================
+       МОБИЛЬНОЕ МЕНЮ И ПЕРВИЧНАЯ ИНИЦИАЛИЗАЦИЯ
+       ========================================================================== */
+    const menuToggle = $("menuToggle");
+    const nav = $("nav");
+
+    menuToggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+    });
+
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const translations = {
+      ru: { nav:["Конституция","Словарь","Тестирование","Источники"], start:"Начать изучение", hero:"Изучай право.<br><span>Понимай Конституцию.</span>", heroText:"Интерактивный учебный справочник для студентов юридических специальностей. Разбирайся в нормах и понятиях, тренируйся на карточках, тестах и ситуационных задачах.", stats:["Тем изучено","Терминов выучено","Лучший тест"], sections:["Изучение Конституции","Юридический словарь и карточки","Проверь свои знания","Правовые источники"], list:"Список", cards:"Карточки (Flashcards)", all:"Все", categories:["Конституционное право","Государство","Права человека"], run:"Запустить выбранный тест", question:"Вопрос", sourcesText:"Используй официальные ресурсы для проверки действующих норм, конституционных законов и правовых позиций судов." },
+      kk: { nav:["Конституция","Сөздік","Білімді тексеру","Дереккөздер"], start:"Оқуды бастау", hero:"Құқықты үйрен.<br><span>Конституцияны түсін.</span>", heroText:"Заң мамандығы студенттеріне арналған интерактивті оқу анықтамалығы. Нормалар мен ұғымдарды меңгеріп, карточкалар, тесттер және жағдаяттық тапсырмалар арқылы білімді бекіт.", stats:["Тақырып оқылды","Термин жатталды","Үздік нәтиже"], sections:["Конституцияны оқу","Заң терминдерінің сөздігі","Біліміңді тексер","Құқықтық дереккөздер"], list:"Тізім", cards:"Карточкалар", all:"Барлығы", categories:["Конституциялық құқық","Мемлекет","Адам құқықтары"], run:"Таңдалған тестті бастау", question:"Сұрақ", sourcesText:"Қолданыстағы нормаларды, конституциялық заңдарды және соттардың құқықтық ұстанымдарын тексеру үшін ресми ресурстарды пайдалан." }
+    };
+    function setLanguage(language) {
+      const lang = language === "kk" ? "kk" : "ru";
+      const kk = lang === "kk";
+      const setText = (selector, value) => { const n=document.querySelector(selector); if(n && value) n.textContent=value; };
+      document.documentElement.lang = lang;
+      try { localStorage.setItem("qanun_language", lang); } catch(e) {}
+      const tr = translations[lang];
+      const navLinks = document.querySelectorAll("#nav a");
+      navLinks.forEach((a,i)=>a.textContent=tr.nav[i]);
+      $("langToggle").textContent = lang === "ru" ? "ҚАЗ" : "РУС";
+      $("langToggle").setAttribute("aria-label", lang === "ru" ? "Қазақ тіліне ауысу" : "Орыс тіліне ауысу");
+      document.querySelector(".header-cta").firstChild.textContent = tr.start + " ";
+      document.querySelector(".hero h1").innerHTML = tr.hero;
+      document.querySelector(".hero-text").textContent = tr.heroText;
+      const statLabels = document.querySelectorAll(".stats-strip > div:not(.progress-actions) span");
+      statLabels.forEach((n,i)=>n.textContent=tr.stats[i]);
+      ["constitution","dictionary","quiz","sources"].forEach((id,i)=>document.querySelector(`#${id} .section-heading h2`).textContent=tr.sections[i]);
+      const topicCards=document.querySelectorAll(".topic-card");
+      const topicRu=[
+        ["Конституционный строй","Основы государства, суверенитет, республиканская форма правления, унитарное устройство и принципы деятельности.","Изучить тему"],
+        ["Права и свободы","Конституционный статус человека и гражданина, гарантии, обязанности и конституционные пределы ограничений.","Изучить тему"],
+        ["Государственные органы","Президент, Курултай, Правительство, Қазақстан Халық Кеңесі, Конституционный Суд и правозащитные механизмы.","Изучить тему"],
+        ["Конституция и право","Высшая юридическая сила, прямое действие, конституционный контроль и порядок изменения Конституции.","Изучить тему"]
+      ];
+      const topicKk=[
+        ["Конституциялық құрылыс","Мемлекет негіздері, егемендік, республикалық басқару нысаны, унитарлық құрылым және қызмет қағидаттары.","Тақырыпты оқу"],
+        ["Құқықтар мен бостандықтар","Адам мен азаматтың конституциялық мәртебесі, кепілдіктері, міндеттері және құқықтарды шектеу шектері.","Тақырыпты оқу"],
+        ["Мемлекеттік органдар","Президент, Құрылтай, Үкімет, Қазақстан Халық Кеңесі, Конституциялық Сот және құқық қорғау тетіктері.","Тақырыпты оқу"],
+        ["Конституция және құқық","Ең жоғары заңдық күш, тікелей қолданылу, конституциялық бақылау және Конституцияны өзгерту тәртібі.","Тақырыпты оқу"]
+      ];
+      topicCards.forEach((card,i)=>{const row=(kk?topicKk:topicRu)[i]; if(!row)return; const h=card.querySelector("h3"),p=card.querySelector("p"),b=card.querySelector(".inline-action"); if(h)h.textContent=row[0]; if(p)p.textContent=row[1]; if(b)b.innerHTML=row[2]+" <span>→</span>";});
+      topicCards.forEach((card,i)=>{const marker=card.querySelector(".topic-number"); if(marker) marker.textContent=(kk?["01 / I БӨЛІМ","02 / II БӨЛІМ","03 / III–IX БӨЛІМДЕР","04 / V–XI БӨЛІМДЕР"]:["01 / РАЗДЕЛ I","02 / РАЗДЕЛ II","03 / РАЗДЕЛЫ III–IX","04 / РАЗДЕЛЫ V–XI"])[i];});
+      setText(".official-link-row b", kk ? "Қазақстан Республикасының қолданыстағы Конституциясы (2026)" : "Действующая Конституция Республики Казахстан (2026)");
+      setText(".official-link-row span", kk ? "Жаңа Конституция 2026 жылғы 1 шілдеден бастап қолданылады; 1995 жылғы Конституцияның күші жойылды." : "Новая Конституция действует с 1 июля 2026 года; прежняя Конституция 1995 года утратила силу.");
+      setText(".official-link-row .button", kk ? "Ресми мәтінді ашу ↗" : "Открыть официальный текст ↗");
+      setText("#modeList", kk ? "Тізім" : "Список");
+      setText("#modeCards", kk ? "Карточкалар" : "Карточки (Flashcards)");
+      setText("#quiz .section-heading .eyebrow", kk ? "03-БӨЛІМ" : "РАЗДЕЛ 03");
+      setText("#constitution .section-heading .eyebrow", kk ? "01-БӨЛІМ" : "РАЗДЕЛ 01");
+      setText("#dictionary .section-heading .eyebrow", kk ? "02-БӨЛІМ" : "РАЗДЕЛ 02");
+      setText("#sources .section-heading .eyebrow", kk ? "04-БӨЛІМ" : "РАЗДЕЛ 04");
+      setText("#statOverall", kk ? `ЖАЛПЫ ПРОГРЕСС · ${Math.round(((prog.topics.length/4)+(prog.known.length/terms.length)+(prog.best/100))/3*100)}%` : `ОБЩИЙ ПРОГРЕСС · ${Math.round(((prog.topics.length/4)+(prog.known.length/terms.length)+(prog.best/100))/3*100)}%`);
+      setText("#resetProgress", kk ? "Қалпына келтіру" : "Сбросить");
+      setText("#quizMistakeBadge", kk ? `✕ Қателер: ${prog.wrongIds.length}` : `✕ Ошибок: ${prog.wrongIds.length}`);
+      setText("#quizPoolCount", kk ? `▣ Раундтағы сұрақтар: ${run.length}` : `▣ Вопросов в раунде: ${run.length}`);
+      setText("#checkAnswer", kk ? "Жауапты тексеру" : "Проверить ответ");
+      setText("#nextQuestion", kk ? "Келесі сұрақ →" : "Следующий вопрос →");
+      const stats=document.querySelectorAll(".stats-strip > div:not(.progress-actions) span"); stats.forEach((n,i)=>n.textContent=(kk?["Оқылған тақырыптар","Жатталған терминдер","Үздік тест"]:["Тем изучено","Терминов выучено","Лучший тест"])[i]);
+      const filtersNow=document.querySelectorAll("#filterRow .filter-chip"); if(filtersNow.length>=4){const names=kk?["Барлығы","Конституциялық құқық","Мемлекет","Адам құқықтары","Қайталау"]:["Все","Конституционное право","Государство","Права человека",`Повторить (${terms.filter(t=>!prog.known.includes(t[0])).length})`]; filtersNow.forEach((b,i)=>{if(names[i])b.textContent=names[i];});}
+      setText("#emptyState", kk ? "Сұрауыңыз бойынша ештеңе табылмады. Іздеу сөзін немесе сүзгіні өзгертіп көр." : "По вашему запросу ничего не найдено. Попробуй изменить поисковую фразу или фильтр.");
+      $("modeList").textContent=tr.list; $("modeCards").textContent=tr.cards;
+      const filters = document.querySelectorAll("#filterRow .filter-chip");
+      if(filters[0]) filters[0].textContent=tr.all;
+      filters.forEach((b,i)=>{if(i>0)b.textContent=tr.categories[i-1]});
+      $("restartWithTopic").textContent=tr.run;
+      document.querySelector("#sources .section-heading > p").textContent=tr.sourcesText;
+      setText(".eyebrow", kk ? "ҚҰҚЫҚТЫҚ БІЛІМ · ҚАЗАҚСТАН" : "ПРАВОВОЕ ОБРАЗОВАНИЕ · КАЗАХСТАН");
+      setText(".hero-note", kk ? "Прогресс браузерде жергілікті сақталады (тіркелусіз)" : "Прогресс сохраняется локально в браузере (без регистрации)");
+      setText(".hero-actions .button", kk ? "Оқуға көшу →" : "Перейти к изучению →");
+      setText(".hero-actions .text-link", kk ? "Сөздікті ашу ↗" : "Открыть словарь ↗");
+      setText("#articleNavTitle", kk ? "Баптар навигаторы" : "Навигатор по статьям");
+      setText("#articleNavIntro", kk ? "Конституция бабын нөмірі, негізгі сөзі немесе бөлімі бойынша тап" : "Найди статью по номеру, ключевому слову или разделу Конституции");
+      $("articleSearch").placeholder=kk?"Мысалы: 12, сот арқылы қорғалу, Құрылтай":"Например: 12, судебная защита, Курултай";
+      const sectionSelect=$("articleSectionFilter"); if(sectionSelect){sectionSelect.options[0].text=kk?"Барлық бөлімдер":"Все разделы"; [...sectionSelect.options].slice(1).forEach((o,i)=>{const sec=constitutionSections[i];o.textContent=`${sec.n}. ${kk?sec.kk:sec.ru}`;});}
+      renderArticleNavigator();
+      setText("#constitution .section-heading > p", kk ? "Оқу тақырыптарын таңда, Конституция баптарын қара және өзара байланысты құқықтық ұғымдарды ажырат." : "Переходи к учебным темам, сверяйся с ориентирами по статьям Конституции РК и проверяй разграничение смежных понятий.");
+      setText("#constitution .notice p", kk ? "Маңызды: сайттағы оқу түсіндірмелері таныстыру мақсатында берілген. Дәйексөз келтіру және нақты құқықтық мәселені шешу үшін Конституция мен нормативтік құқықтық актілердің ресми мәтіндерін тексер." : "Важно: учебные пояснения и схемы разграничений на сайте носят ознакомительный характер. Для точного цитирования, подготовки к семинарам и проверки актуальной редакции обращайся к официальным текстам Конституции и нормативных правовых актов.");
+      setText("#dictionary .section-heading > p", kk ? "Терминдерді ізде, баптармен байланысын қара немесе коллоквиум алдында карточкалар арқылы өзіңді тексер." : "Ищи термины с привязкой к нормам или переключись в режим карточек для самопроверки перед коллоквиумом.");
+      setText("#termSearch", "");
+      $("termSearch").placeholder = kk ? "Терминді, бапты немесе белгіні іздеу..." : "Найти термин, статью или признак...";
+      const modeLabel = document.querySelector(".mode-switch"); if(modeLabel) modeLabel.setAttribute("aria-label",kk?"Сөздікті көрсету режимі":"Режим отображения словаря");
+      setText("#quiz .section-heading > p", kk ? "Тақырыпты таңда немесе жалпы тесттен өт. Әр жауаптан кейін түсіндірмені оқып, қателеріңді қайтала." : "Выбирай тему или проходи общий тест, смотри разбор каждой нормы и повторяй только те вопросы, где допущены ошибки.");
+      setText(".quiz-intro h3", kk ? "Конституциялық құқық практикумы" : "Практикум по конституционному праву");
+      setText(".quiz-intro > p", kk ? "Сұрақтар әр іске қосылған сайын араластырылады. Жауаптан кейін түсіндірме мен тиісті тақырыпқа өту батырмасы көрсетіледі." : "Вопросы перемешиваются при каждом запуске. После ответа открывается пояснение и кнопка перехода к нужной теме.");
+      setText(".case-label", kk ? "ПРАКТИКАЛЫҚ ҚОЛДАНУ" : "ПРАКТИЧЕСКОЕ ПРИМЕНЕНИЕ");
+      setText(".case-intro h3", kk ? "Жағдаяттық тапсырмалар" : "Ситуационные задачи");
+      setText(".case-intro p", kk ? "Фактілерді талда, қолданылатын бапты тап, құқықтық дәлелді таңда және жауаптан кейін талдауды оқы. Кейстер оқу мақсатында берілген және нақты іс бойынша толық құқықтық талдауды алмастырмайды." : "Анализируй факты, находи применимую статью, выбирай правовой аргумент и читай разбор после ответа. Кейсы учебные и не заменяют анализ полного текста нормы и отраслевого законодательства.");
+      const sel = $("quizTopicSelect"); if(sel){ const vals=kk?["Барлық тақырыптар (жалпы тест)","Қателермен жұмыс","Жағдаяттық тапсырмалар · нормаларды қолдану","1-тақырып · Конституциялық құрылыс","2-тақырып · Құқықтар мен бостандықтар","3-тақырып · Мемлекеттік органдар","4-тақырып · Конституция және құқық"]:["Все темы (общий тест · 13 вопросов)","Работа над ошибками","Ситуационные задачи · применение норм","Тема 01 · Конституционный строй","Тема 02 · Права и свободы","Тема 03 · Государственные органы","Тема 04 · Конституция и право"]; [...sel.options].forEach((o,i)=>o.textContent=vals[i]); }
+      setText("#sources .source-disclaimer", kk ? "Сілтемелер ресми сыртқы ресурстарға апарады. QANUN — мемлекеттік сайт болып табылмайтын тәуелсіз оқу жобасы. Материалдар оқу үшін берілген; нақты істерде Конституцияның, заңдардың және сот актілерінің толық мәтіндерін тексер." : "Ссылки ведут на внешние официальные ресурсы. QANUN — независимый учебный проект и не является государственным сайтом. Материалы предназначены для обучения; в практических делах проверяйте полные тексты Конституции, законов и судебных актов.");
+      const srcCards=document.querySelectorAll(".source-card"); if(srcCards.length>=4){ const ru=["Официальный текст Конституции","Конституция қазақ тілінде","Әділет — правовая база","Конституционный Суд"]; const kkNames=["Конституцияның ресми мәтіні","Конституцияның қазақ тіліндегі мәтіні","Әділет — құқықтық база","Конституциялық Сот"]; const ruDesc=["Официальная публикация полного текста Конституции, действующей с 1 июля 2026 года.","Официальный текст действующей Конституции на казахском языке.","Карточка действующей Конституции в информационно-правовой системе.","Материалы о конституционном контроле и правовые позиции по толкованию конституционных норм."]; const kkDesc=["2026 жылғы 1 шілдеден бастап қолданыстағы Конституцияның толық ресми мәтіні.","Қолданыстағы Конституцияның қазақ тіліндегі ресми мәтіні.","Ақпараттық-құқықтық жүйедегі қолданыстағы Конституцияның карточкасы.","Конституциялық бақылау және Конституция нормаларын түсіндіру жөніндегі құқықтық ұстанымдар."]; srcCards.forEach((c,i)=>{const h=c.querySelector("h3"),p=c.querySelector("p"),link=c.querySelector(".source-link"); if(h)h.textContent=(kk?kkNames:ru)[i]; if(p)p.textContent=(kk?kkDesc:ruDesc)[i]; if(link)link.textContent=(kk?["Ресми мәтінге өту ↗","Мәтінді ашу ↗","Құқықтық базаны ашу ↗","Сайтқа өту ↗"]:["Перейти к источнику ↗","Открыть текст ↗","Открыть правовую базу ↗","Перейти на сайт ↗"])[i];}); }
+      if (run.length && qi < run.length && !quizBody.hidden) drawQuestion();
+      renderTerms();
+      if (!$ ("topicDetail").hidden) { const active = document.querySelector("[data-topic].active-topic"); if(active) showTopic(active.dataset.topic); }
+    }
+    $("langToggle").addEventListener("click",()=>setLanguage(document.documentElement.lang === "kk" ? "ru" : "kk"));
+    try { setLanguage(localStorage.getItem("qanun_language") || "ru"); } catch(e) { setLanguage("ru"); }
+
+    renderStats();
+    markCards();
+    updTodo();
+    renderTerms();
+    initArticleNavigator();
+    startQuiz(questions);
+  
+    /* Мобильное меню и модальное окно */
+    (function(){
+      const n=document.getElementById("nav"),t=document.getElementById("menuToggle");
+      const close=()=>{n.classList.remove("open");t.setAttribute("aria-expanded","false");};
+      document.addEventListener("click",e=>{if(n.classList.contains("open")&&!n.contains(e.target)&&!t.contains(e.target))close();});
+      document.addEventListener("keydown",e=>{if(e.key==="Escape"&&n.classList.contains("open")){close();t.focus();}});
+      window.addEventListener("resize",()=>{if(innerWidth>650)close();});
+      document.querySelectorAll(".modal-backdrop").forEach(m=>new MutationObserver(()=>{document.body.style.overflow=m.hidden?"":"hidden";}).observe(m,{attributes:true,attributeFilter:["hidden"]}));
+    })();
+  </script>
+</body>
+</html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="381d7472-dd90-4eae-813e-450096c8dcbe" data-app-host="app.netlify.com" data-account-tier="free"></script>

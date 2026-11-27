@@ -1,0 +1,317 @@
+
+    /* ==========================================================================
+       QANUN 3.0 — 3D, ФИЗИКА, ФОТО И СПОКОЙНАЯ ПАЛИТРА СРЕДНЕЙ ЯРКОСТИ
+       (подключается после блока 2.0 и переопределяет его)
+       ========================================================================== */
+    :root {
+      --bg: #E7DCE4;
+      --bg-2: #DFD1DB;
+      --surface: rgba(248, 243, 246, .94);
+      --surface-solid: #F6F0F4;
+      --plum-mid: #6E5269;
+      --plum-deep: #553D52;
+      --plum-soft: #8C6E86;
+      --ink-strong: #3E2B3B;
+      /* пружинная кривая: перелёт и затухание, как у настоящей пружины */
+      --spring: cubic-bezier(.34, 1.56, .64, 1);
+      --spring-soft: cubic-bezier(.22, 1.2, .36, 1);
+    }
+    @supports (transition-timing-function: linear(0, 1)) {
+      :root {
+        --spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+        --spring-soft: linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.9%, 1);
+      }
+    }
+
+    /* --- Плавная прокрутка (Lenis) --- */
+    html.lenis, html.lenis body { height: auto; }
+    html.smooth-on, html.lenis, html.lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-stopped { overflow: hidden; }
+    .lenis.lenis-smooth iframe { pointer-events: none; }
+
+    /* --- Фон страницы: не белый и не тёмный --- */
+    body { background: var(--bg); color: var(--ink); }
+    .page-bg i { opacity: .7; }
+    .page-bg i:nth-child(1) { background: #E9CFDD; }
+    .page-bg i:nth-child(2) { background: #D8D0EC; }
+    .page-bg i:nth-child(3) { background: #EBDCCB; }
+    .dictionary-section, .sources-section {
+      background: linear-gradient(180deg, rgba(223, 209, 219, 0) 0%, rgba(223, 209, 219, .75) 12%, rgba(223, 209, 219, .75) 88%, rgba(223, 209, 219, 0) 100%);
+    }
+    .topbar { background: rgba(240, 233, 238, .78); border-bottom-color: rgba(110, 82, 105, .12); }
+    .topbar.is-top { background: rgba(74, 52, 72, .16); border-bottom-color: rgba(255, 255, 255, .1); }
+    .section-heading > p, .notice p, .topic-card p, .source-card p, .hero-note, .article-result p, .official-link-row span { color: #6C5D6A; }
+
+    /* --- Интро в средних тонах --- */
+    .intro { background: radial-gradient(75% 75% at 50% 42%, #8A6C84 0%, #6B5166 55%, #553D52 100%); }
+
+    /* ==========================================================================
+       ПЕРВЫЙ ЭКРАН — фото Астаны + приглушённый сливовый слой
+       ========================================================================== */
+    .hero-bg { background: var(--plum-mid); }
+    .hero-photo {
+      position: absolute; left: -4%; top: -6%; width: 108%; height: 116%; object-fit: cover; object-position: center 62%;
+      filter: saturate(.75) contrast(.95); opacity: .62; z-index: 0;
+      scale: 1.04;
+      translate: calc(var(--px) * -22px) calc(var(--py) * -14px);
+      transform: translate3d(0, var(--sy, 0px), 0);
+      transition: translate 1.1s var(--ease-out);
+    }
+    .js-anim .hero-photo { opacity: 0; }
+    .hero-ready .hero-photo { animation: photoIn 2.6s var(--ease-out) both; }
+    @keyframes photoIn { from { opacity: 0; scale: 1.18; filter: saturate(.75) blur(8px); } to { opacity: .62; scale: 1.04; filter: saturate(.75) contrast(.95); } }
+    .hero-bg::before {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background:
+        linear-gradient(100deg, rgba(78, 55, 75, .9) 0%, rgba(98, 72, 95, .76) 38%, rgba(128, 100, 124, .5) 70%, rgba(150, 122, 146, .4) 100%),
+        radial-gradient(70% 60% at 76% 42%, rgba(246, 207, 224, .22), transparent 62%);
+    }
+    .hero-bg .blob { z-index: 2; opacity: .26 !important; }
+    .hero-grid { z-index: 2; opacity: .7; }
+    #heroCanvas { z-index: 3; }
+    .grain { z-index: 4; opacity: .05; }
+    .hero-bg::after { z-index: 5; }
+    .hero h1 .grad { background-image: linear-gradient(100deg, #FFE3EF 0%, #F6D7A9 30%, #DCD2FF 58%, #FFE3EF 80%, #F6D7A9 100%); }
+    .hero-text { color: rgba(255, 255, 255, .82); }
+    .hero-note { color: rgba(255, 255, 255, .66); }
+
+    /* --- 3D-книга --- */
+    .hero-visual { height: 520px; perspective: none; }
+    .book3d { position: absolute; inset: -12% -14% -8% -4%; z-index: 1; }
+    .book3d canvas { width: 100% !important; height: 100% !important; display: block; touch-action: pan-y; }
+    .has-3d .doc-float { display: none; }
+    .has-3d .hero-visual::before { width: 420px; height: 420px; opacity: .8; }
+    .has-3d .visual-orbit { opacity: .55; }
+    .floating-tag { z-index: 3; pointer-events: none; transition: none; }
+    .book-hint {
+      position: absolute; left: 50%; bottom: -6px; z-index: 3; translate: -50% 0;
+      display: none; align-items: center; gap: 8px; white-space: nowrap;
+      padding: 8px 14px; border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: .04em;
+      color: rgba(255, 255, 255, .9); background: rgba(60, 40, 58, .35); border: 1px solid rgba(255, 255, 255, .2);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); pointer-events: none;
+    }
+    .book-hint::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--rose); animation: ping 2s ease-out infinite; }
+    .has-3d .book-hint { display: inline-flex; }
+    .js-anim .book-hint { opacity: 0; }
+    .hero-ready .book-hint { animation: fadeUp 1s var(--ease-out) 1.8s both; }
+
+    /* --- карточка прогресса --- */
+    .stats-strip { background: rgba(246, 240, 244, .86); border-color: rgba(255, 255, 255, .8); }
+
+    /* ==========================================================================
+       ПРУЖИННАЯ ФИЗИКА ПОЯВЛЕНИЯ
+       ========================================================================== */
+    .js-anim .rv {
+      transition: opacity .9s ease var(--d, 0s), translate 1.25s var(--spring) var(--d, 0s), rotate 1.25s var(--spring) var(--d, 0s),
+                  scale 1.25s var(--spring) var(--d, 0s), filter .9s ease var(--d, 0s), box-shadow .45s, border-color .45s, background-color .45s;
+    }
+    .js-anim .rv.flip:not(.in) { rotate: x 22deg; scale: .94; translate: 0 60px; }
+    .topic-grid, .source-grid, .stats-strip { perspective: 1400px; }
+    .hero-ready .hero h1 .wi { animation-timing-function: var(--spring-soft); }
+
+    /* элементы, которыми управляет JS-физика (пружины), — без CSS-переходов трансформации */
+    .phys-t { transition-property: opacity, translate, rotate, scale, filter, box-shadow, border-color, background-color !important; }
+    .phys-m { transition-property: transform, box-shadow, background, color, border-color, opacity !important; }
+
+    /* ==========================================================================
+       ФОТО В КАРТОЧКАХ ТЕМ
+       ========================================================================== */
+    .topic-card { background: var(--surface); padding: 0 0 22px; overflow: hidden; min-height: 0; }
+    .topic-card > *:not(.topic-media) { margin-left: 22px; margin-right: 22px; }
+    .topic-media { position: relative; height: 158px; overflow: hidden; margin: 0 0 0; border-radius: 18px 18px 0 0; transform: translateZ(0); }
+    .topic-media img {
+      position: absolute; left: -8%; top: -10%; width: 116%; height: 120%; object-fit: cover; display: block;
+      transform: translate3d(var(--ix, 0px), var(--iy, 0px), 0) scale(1.03);
+      filter: saturate(.85) contrast(.98); transition: filter .6s;
+    }
+    .topic-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(110, 82, 105, .05) 30%, rgba(246, 240, 244, .96) 100%); }
+    .topic-featured .topic-media::after { background: linear-gradient(180deg, rgba(60, 40, 58, .05) 30%, rgba(78, 56, 75, .98) 100%); }
+    .topic-card:hover .topic-media img { filter: saturate(1.05) contrast(1.02); }
+    .topic-card .topic-number { margin-top: -26px; position: relative; z-index: 2; }
+    .topic-card .topic-icon { margin-top: 12px; }
+    .topic-featured { background: linear-gradient(165deg, #6E5269 0%, #4F384C 100%); }
+    .topic-featured p { color: rgba(255, 255, 255, .8); }
+
+    /* ==========================================================================
+       ФОТО-ПОЛОСЫ В РАЗДЕЛАХ (параллакс при прокрутке)
+       ========================================================================== */
+    .photo-band {
+      position: relative; margin: 0 0 30px; height: clamp(190px, 24vw, 300px); border-radius: 24px; overflow: hidden;
+      box-shadow: 0 30px 60px -36px rgba(62, 43, 59, .6); transform: translateZ(0); isolation: isolate;
+    }
+    .photo-band img {
+      position: absolute; left: 0; top: -18%; width: 100%; height: 136%; object-fit: cover;
+      transform: translate3d(0, var(--par, 0px), 0) scale(1.02); filter: saturate(.85); z-index: 0;
+    }
+    .photo-band::before {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(95deg, rgba(85, 61, 82, .78) 0%, rgba(110, 82, 105, .45) 45%, rgba(140, 110, 134, .12) 100%);
+    }
+    .band-chip {
+      position: absolute; left: 28px; bottom: 26px; z-index: 2; display: inline-flex; align-items: center; gap: 14px;
+      padding: 12px 18px 12px 14px; border-radius: 16px; color: #fff;
+      background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .24);
+      backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3);
+      font: 800 13px Manrope, sans-serif; letter-spacing: .14em;
+    }
+    .band-chip b { font: 700 30px/1 Georgia, serif; color: var(--rose); letter-spacing: 0; }
+    .band-mark {
+      position: absolute; right: 4%; top: 50%; z-index: 2; translate: 0 -50%;
+      font: 700 clamp(110px, 16vw, 220px)/1 Georgia, serif; color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, .45);
+      animation: markFloat 8s ease-in-out infinite;
+    }
+
+    /* фото в блоке теста */
+    .quiz-intro {
+      background:
+        linear-gradient(165deg, rgba(98, 72, 95, .9) 0%, rgba(72, 50, 70, .93) 100%),
+        var(--quiz-photo, none) center / cover no-repeat;
+    }
+
+    /* фото в раскрытой теме */
+    .detail-media { margin: -6px 0 18px; height: 180px; border-radius: 16px; overflow: hidden; position: relative; }
+    .detail-media img { width: 100%; height: 100%; object-fit: cover; display: block; animation: detailPhoto 1.2s var(--spring-soft); }
+    .detail-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(62, 43, 59, .35)); }
+    @keyframes detailPhoto { from { transform: scale(1.18); filter: blur(6px); } to { transform: none; filter: none; } }
+
+    /* поверхности карточек — мягкие, не белые */
+    .article-navigator, .quiz-card, .source-card, .notice { background: var(--surface); }
+    .article-result { background: var(--surface-solid); }
+    .official-link-row { background: linear-gradient(120deg, #EFE5EB, #E8E2F1); }
+
+    /* ==========================================================================
+       ФИНАЛ, БЕГУЩАЯ СТРОКА, ПОДВАЛ — средние тона + фото Фемиды
+       ========================================================================== */
+    .marquee { background: var(--plum-mid); }
+    .marquee::before { background: linear-gradient(90deg, var(--plum-mid), transparent); }
+    .marquee::after { background: linear-gradient(-90deg, var(--plum-mid), transparent); }
+    .marquee span:nth-of-type(odd) { -webkit-text-stroke: 1.2px rgba(255, 228, 239, .6); }
+    .closing::before {
+      background:
+        linear-gradient(100deg, rgba(85, 61, 82, .9) 0%, rgba(110, 82, 105, .78) 50%, rgba(130, 100, 124, .6) 100%),
+        var(--closing-photo, none) center 30% / cover no-repeat,
+        var(--plum-mid);
+    }
+    .footer { background: var(--plum-deep); }
+    .footer .photo-credit { font-size: 11px; color: rgba(255, 255, 255, .45); }
+    .footer .photo-credit a { color: rgba(255, 255, 255, .7); text-decoration: underline; text-underline-offset: 2px; }
+
+    /* ==========================================================================
+       АДАПТИВНОСТЬ
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .hero-visual { height: 440px; }
+    }
+    @media (max-width: 650px) {
+      .hero-visual { height: 380px; }
+      .book3d { inset: -6% -8% -4% -8%; }
+      .topic-media { height: 170px; }
+      .photo-band { border-radius: 20px; height: 200px; }
+      .band-chip { left: 16px; bottom: 16px; }
+      .detail-media { height: 150px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js-anim .rv.flip:not(.in) { rotate: none; scale: none; translate: none; }
+      .js-anim .hero-photo { opacity: .62; }
+    }
+
+    /* фото для параллакса шире контейнера — снимаем мобильное ограничение img{max-width:100%} */
+    .topic-media img, .photo-band img, .hero-photo, .detail-media img { max-width: none; }
+
+    /* ==========================================================================
+       ШАПКА 3.0 — парящая стеклянная капсула + плашка меню на пружинах
+       ========================================================================== */
+    .topbar {
+      background: transparent !important; border-bottom: 0 !important; box-shadow: none !important;
+      backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      transition: transform .7s var(--spring-soft), opacity .4s;
+    }
+    .topbar::before {
+      content: ""; position: absolute; z-index: -1; pointer-events: none;
+      top: 10px; bottom: 10px;
+      left: max(14px, calc((100vw - 1160px) / 2 - 18px)); right: max(14px, calc((100vw - 1160px) / 2 - 18px));
+      border-radius: 22px;
+      background: rgba(246, 240, 244, .74);
+      border: 1px solid rgba(255, 255, 255, .8);
+      box-shadow: 0 18px 40px -24px rgba(62, 43, 59, .5), inset 0 1px 0 rgba(255, 255, 255, .85);
+      backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6);
+      transition: top .6s var(--spring-soft), bottom .6s var(--spring-soft), left .6s var(--spring-soft), right .6s var(--spring-soft), background .5s, border-color .5s, box-shadow .5s;
+    }
+    .topbar.is-top::before { background: rgba(62, 42, 60, .26); border-color: rgba(255, 255, 255, .16); box-shadow: 0 18px 40px -26px rgba(20, 10, 20, .55), inset 0 1px 0 rgba(255, 255, 255, .14); }
+    .topbar.scrolled:not(.is-top)::before { top: 8px; bottom: 8px; }
+    .topbar.nav-hidden { transform: translateY(-120%); }
+
+    .brand-mark { width: 34px; height: 34px; border-radius: 11px; }
+
+    /* правая часть: язык + кнопка */
+    .lang-toggle {
+      width: 44px; height: 44px; padding: 0; border-radius: 14px; display: grid; place-items: center;
+      background: rgba(255, 255, 255, .55); border: 1px solid rgba(110, 82, 105, .14); color: var(--plum-deep); font-size: 11px;
+    }
+    .lang-toggle:hover { background: #fff; border-color: rgba(110, 82, 105, .3); }
+    .topbar.is-top .lang-toggle:hover { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .35); }
+    .header-cta {
+      display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 14px; padding: 9px 9px 9px 18px;
+      color: #fff; background: linear-gradient(135deg, #7E5F78, var(--plum-deep));
+      box-shadow: 0 10px 22px -12px rgba(62, 43, 59, .85), inset 0 1px 0 rgba(255, 255, 255, .18);
+    }
+    .header-cta:hover { background: linear-gradient(135deg, #8C6C86, #5F4659); border-color: transparent; }
+    .header-cta span {
+      width: 28px; height: 28px; margin-left: 0; border-radius: 10px; display: grid; place-items: center;
+      background: rgba(255, 255, 255, .18); color: #fff; transition: transform .6s var(--spring);
+    }
+    .header-cta:hover span { transform: rotate(45deg) scale(1.08); }
+    .topbar.is-top .header-cta { background: linear-gradient(135deg, #FFFFFF, #F3E3EC); color: var(--plum-deep); }
+    .topbar.is-top .header-cta:hover { background: linear-gradient(135deg, #FFFFFF, #FBEFF5); }
+    .topbar.is-top .header-cta span { background: rgba(85, 61, 82, .12); color: var(--plum-deep); }
+
+    /* меню на ПК: «капсула» с перетекающей плашкой */
+    @media (min-width: 651px) {
+      .nav { position: relative; gap: 2px; padding: 5px; border-radius: 15px; background: rgba(110, 82, 105, .07); border: 1px solid rgba(110, 82, 105, .06); }
+      .topbar.is-top .nav { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .1); }
+      .nav a { position: relative; z-index: 1; padding: 9px 16px; border-radius: 11px; color: #6C5D6A; font-size: 13px; font-weight: 700; transition: color .35s; }
+      .nav a::after { display: none; }
+      .nav a:hover { color: var(--plum-deep); }
+      .nav a.active { color: var(--plum-deep); }
+      .nav a.pill-on, .nav a.pill-on:hover { color: #fff; }
+      .topbar.is-top .nav a { color: rgba(255, 255, 255, .72); }
+      .topbar.is-top .nav a:hover { color: #fff; }
+      .topbar.is-top .nav a.pill-on { color: var(--plum-deep); }
+      .nav-pill {
+        position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 11px; pointer-events: none;
+        background: linear-gradient(135deg, #7E5F78, var(--plum-deep));
+        box-shadow: 0 8px 18px -10px rgba(62, 43, 59, .85), inset 0 1px 0 rgba(255, 255, 255, .2);
+        opacity: 0; transition: opacity .3s, background .4s;
+      }
+      .topbar.is-top .nav-pill { background: linear-gradient(135deg, #FFFFFF, #F3E3EC); box-shadow: 0 8px 20px -10px rgba(0, 0, 0, .5); }
+      .nav-pill.show { opacity: 1; }
+    }
+    @media (min-width: 651px) and (max-width: 900px) {
+      .nav a { padding: 8px 10px; font-size: 12px; }
+    }
+
+    /* меню на телефоне: стеклянная карточка с пунктами-плитками */
+    @media (max-width: 650px) {
+      .topbar::before { top: 7px; bottom: 7px; left: 10px; right: 10px; border-radius: 18px; }
+      .topbar.scrolled:not(.is-top)::before { top: 6px; bottom: 6px; }
+      .menu-toggle { border-radius: 12px; color: var(--plum-deep); }
+      .lang-toggle { width: 44px; height: 44px; }
+      .nav-pill { display: none; }
+      .nav {
+        top: 68px; left: 10px; right: 10px; padding: 8px; gap: 2px; border-radius: 18px;
+        background: rgba(246, 240, 244, .94); border: 1px solid rgba(255, 255, 255, .85);
+        backdrop-filter: blur(20px) saturate(1.5); -webkit-backdrop-filter: blur(20px) saturate(1.5);
+        box-shadow: 0 26px 50px -24px rgba(62, 43, 59, .6);
+      }
+      .nav.open { animation: menuIn .55s var(--spring-soft); transform-origin: 90% 0; }
+      .nav a { border: 0 !important; border-radius: 12px; padding: 14px; color: var(--ink-strong); font-weight: 700; }
+      .nav a.active { background: linear-gradient(135deg, #7E5F78, var(--plum-deep)); color: #fff; }
+      .nav.open a { animation: fadeUp .5s var(--ease-out) both; }
+      .nav.open a:nth-child(2) { animation-delay: .04s; }
+      .nav.open a:nth-child(3) { animation-delay: .08s; }
+      .nav.open a:nth-child(4) { animation-delay: .12s; }
+      .nav.open a:nth-child(5) { animation-delay: .16s; }
+    }
+    @keyframes menuIn { from { opacity: 0; transform: translateY(-12px) scale(.94); } to { opacity: 1; transform: none; } }
+    @media (max-width: 900px) { .header-cta { display: none; } }
